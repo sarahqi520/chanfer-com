@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+_next_preview_*.png
+.preview_*.png
+.DS_Store
+.env*.local

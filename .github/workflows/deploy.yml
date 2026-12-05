@@ -15,7 +15,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -23,7 +23,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+          cache: npm
 
       - name: Preflight — check credentials
         env:
@@ -45,34 +46,38 @@ jobs:
             exit 1
           fi
 
-      - name: Assemble deploy directory
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build (static export)
+        run: npm run build
+
+      - name: Verify build output
         run: |
-          mkdir -p dist
-          rsync -a site/ dist/
-          echo "Deploy files: $(find dist -type f | wc -l)"
-          test -f dist/index.html
-          test -f dist/404.html
-          test -f dist/sitemap.xml
-          test -f dist/robots.txt
+          echo "Deploy files: $(find out -type f | wc -l)"
+          test -f out/index.html
+          test -f out/404.html
+          test -f out/sitemap.xml
+          test -f out/robots.txt
+          test -f out/about/index.html
+          test -f out/capabilities/index.html
+          test -f out/group/index.html
+          test -f out/contact/index.html
 
       - name: Ensure Pages project exists
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          # 项目已存在时命令会报错，用 || true 忽略；首次会自动创建
-          npx --yes wrangler@3 pages project create chanfer-com \
+          npx --yes wrangler@4 pages project create chanfer-com \
             --production-branch=main 2>&1 || echo "Project already exists or create skipped."
 
       - name: Deploy to Cloudflare Pages
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          npx --yes wrangler@3 pages deploy dist \
-            --project-name=chanfer-com \
-            --branch=main \
-            --commit-dirty=true
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy out --project-name=chanfer-com --branch=main --commit-dirty=true
 
       - name: Smoke check
         run: |
