@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ProcessIcon from "@/components/Icons";
 import { GROUP, industries, capabilities, howWeWork, whyUs, entities } from "@/lib/data";
 
 export default function HomePage() {
@@ -7,24 +8,46 @@ export default function HomePage() {
       {/* hero */}
       <section className="hero">
         <div className="wrap inner">
-          <span className="eyebrow">CHANFER Group · Industry-Specific Packaging Solutions</span>
-          <h1>
-            We don&apos;t just sell machines.
-            <br />
-            <em>We understand your industry.</em>
-          </h1>
-          <p className="cn">{GROUP.claimCn}</p>
-          <p className="lead">
-            From a real manufacturing base in Dongguan since 2011, we integrate the best of Chinese packaging equipment
-            capabilities and reconfigure them by industry — delivering turnkey lines built around how our customers actually produce.
-          </p>
-          <div className="hero-actions">
-            <Link href="/capabilities/" className="btn btn-primary">
-              Explore Our Capabilities
-            </Link>
-            <Link href="/group/" className="btn btn-ghost">
-              Discover the Group
-            </Link>
+          <div className="hero-copy">
+            <span className="eyebrow">CHANFER Group · Industry-Specific Packaging Solutions</span>
+            <h1>
+              We don&apos;t just sell machines.
+              <br />
+              <em>We understand your industry.</em>
+            </h1>
+            <p className="cn">{GROUP.claimCn}</p>
+            <p className="lead">
+              From a real manufacturing base in Dongguan since 2011, we integrate the best of Chinese packaging equipment
+              capabilities and reconfigure them by industry — delivering turnkey lines built around how our customers actually produce.
+            </p>
+            <div className="hero-actions">
+              <Link href="/capabilities/" className="btn btn-primary">
+                Explore Our Capabilities <span className="arrow">→</span>
+              </Link>
+              <Link href="/group/" className="btn btn-ghost">
+                Discover the Group <span className="arrow">→</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="hero-visual" aria-hidden="true">
+            <div className="hv-head">
+              <span className="hv-title">One complete capability map</span>
+              <span className="hv-live">5 CORE PROCESSES</span>
+            </div>
+            <div className="hv-flow">
+              {capabilities.map((c) => (
+                <div key={c.name} className="hv-node">
+                  <div className="hv-ic"><ProcessIcon glyph={c.icon} /></div>
+                  <span className="hv-lb">{c.name}</span>
+                </div>
+              ))}
+            </div>
+            <div className="hv-foot">
+              <div className="hv-stat"><b>{GROUP.patents}</b><span>Patents</span></div>
+              <div className="hv-stat"><b>{GROUP.rootsSince}</b><span>Manufacturing since</span></div>
+              <div className="hv-stat"><b>6</b><span>Industries</span></div>
+            </div>
           </div>
         </div>
       </section>
@@ -88,7 +111,7 @@ export default function HomePage() {
       </section>
 
       {/* how we work */}
-      <section style={{ background: "#fff" }}>
+      <section className="bg-surface">
         <div className="wrap">
           <div className="sec-head center">
             <div className="sec-kicker">How We Work</div>
@@ -153,7 +176,7 @@ export default function HomePage() {
       </section>
 
       {/* capability map teaser */}
-      <section style={{ background: "#fff" }}>
+      <section className="bg-surface">
         <div className="wrap">
           <div className="sec-head">
             <div className="sec-kicker">Equipment Capability Map</div>
@@ -163,7 +186,7 @@ export default function HomePage() {
           <div className="cap-grid">
             {capabilities.map((c) => (
               <div key={c.name} className="cap">
-                <div className="icn">{c.icon}</div>
+                <div className="icn"><ProcessIcon glyph={c.icon} /></div>
                 <h4>{c.name}</h4>
                 <ul>
                   {c.items.map((i) => (
@@ -174,9 +197,9 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-          <div style={{ textAlign: "center", marginTop: 26 }}>
-            <Link href="/capabilities/" className="btn btn-ghost" style={{ color: "var(--navy)", borderColor: "var(--navy)" }}>
-              View Full Capability Map →
+          <div className="action-center">
+            <Link href="/capabilities/" className="btn btn-outline-dark">
+              View Full Capability Map <span className="arrow">→</span>
             </Link>
           </div>
         </div>
@@ -202,12 +225,12 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="cta-band" style={{ padding: "44px 0" }}>
+      <section className="cta-band">
         <div className="wrap">
           <h2>Let&apos;s talk about your line.</h2>
           <p>Tell us your product, target output and market — we&apos;ll come back with an industry-specific solution.</p>
           <Link href="/contact/" className="btn btn-primary">
-            Talk to an Engineer
+            Talk to an Engineer <span className="arrow">→</span>
           </Link>
         </div>
       </section>

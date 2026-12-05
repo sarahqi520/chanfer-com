@@ -64,7 +64,7 @@ export default function GroupPage() {
         </div>
       </section>
 
-      <section style={{ background: "#fff" }}>
+      <section className="bg-surface">
         <div className="wrap">
           <div className="sec-head">
             <div className="sec-kicker">Industry Solution Sites</div>
@@ -112,12 +112,12 @@ export default function GroupPage() {
         </div>
       </section>
 
-      <section className="cta-band" style={{ padding: "44px 0" }}>
+      <section className="cta-band">
         <div className="wrap">
           <h2>Not sure which solution fits?</h2>
           <p>Describe your product and we&apos;ll point you to the right team.</p>
           <Link href="/contact/" className="btn btn-primary">
-            Talk to an Engineer
+            Talk to an Engineer <span className="arrow">→</span>
           </Link>
         </div>
       </section>

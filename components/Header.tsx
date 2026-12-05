@@ -40,7 +40,7 @@ export default function Header() {
             </li>
             <li>
               <a href="/#industries" className="has-sub" onClick={() => setOpen(false)}>
-                Industries
+                Industries <span className="caret">▾</span>
               </a>
               <ul className="dropdown">
                 <li>

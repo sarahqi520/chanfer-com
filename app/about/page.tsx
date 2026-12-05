@@ -64,7 +64,7 @@ export default function AboutPage() {
               100+ patents. Complementary equipment is specified and qualified within our group supply chain, and we take
               single-point responsibility from engineering through commissioning and after-sales support.
             </p>
-            <p className="cn" style={{ color: "#8fa0b2", fontSize: 13 }}>
+            <p className="cn cn-note">
               CHANFER 集团以制造为根基，整合中国制造的优质设备能力，按客户行业重新组合，提供真正适配行业工艺的交钥匙解决方案。
             </p>
 
@@ -74,7 +74,7 @@ export default function AboutPage() {
               contract and one accountable partner.
             </p>
           </div>
-          <div className="identity-grid" style={{ marginTop: 26 }}>
+          <div className="identity-grid mt-block">
             {entities.map((e) => (
               <div key={e.name} className={`entity${e.sub ? " sub" : ""}`}>
                 <span className="tag">{e.tag}</span>
@@ -92,7 +92,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section style={{ background: "#fff" }}>
+      <section className="bg-surface">
         <div className="wrap">
           <div className="sec-head">
             <div className="sec-kicker">What We Stand For</div>
@@ -110,12 +110,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="cta-band" style={{ padding: "44px 0" }}>
+      <section className="cta-band">
         <div className="wrap">
           <h2>Work with a partner who knows your industry.</h2>
           <p>Tell us about your product and production goals.</p>
           <Link href="/contact/" className="btn btn-primary">
-            Talk to an Engineer
+            Talk to an Engineer <span className="arrow">→</span>
           </Link>
         </div>
       </section>

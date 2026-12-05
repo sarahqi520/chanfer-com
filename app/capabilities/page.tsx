@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
+import ProcessIcon from "@/components/Icons";
 import { capabilityDetails } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -51,41 +52,37 @@ export default function CapabilitiesPage() {
 
       <section>
         <div className="wrap">
-          <div className="cap-grid" style={{ gridTemplateColumns: "repeat(3,1fr)", gap: 20 }}>
+          <div className="cap-detail-grid">
             {capabilityDetails.map((c) => (
-              <div key={c.name} className="cap" style={{ textAlign: "left", padding: 26 }}>
-                <div className="icn" style={{ margin: "0 0 14px" }}>
-                  {c.icon}
-                </div>
-                <h4 style={{ fontSize: 17, marginBottom: 4 }}>
-                  {c.name} <span style={{ fontSize: 11, color: "#9aa9b8", fontWeight: 500 }}>{c.cn}</span>
+              <div key={c.name} className="cap-detail">
+                <div className="icn"><ProcessIcon glyph={c.icon} /></div>
+                <h4>
+                  {c.name} <span className="cn-hint">{c.cn}</span>
                 </h4>
-                <ul style={{ fontSize: "12.5px", lineHeight: 2 }}>
+                <ul>
                   {c.items.map((i) => (
                     <li key={i}>{i}</li>
                   ))}
                 </ul>
-                <div style={{ fontSize: 11, color: "var(--green-d)", marginTop: 12 }}>{c.note}</div>
+                <div className="note">{c.note}</div>
               </div>
             ))}
-            <div className="cap" style={{ textAlign: "left", padding: 26, background: "var(--navy)", color: "#fff", borderColor: "var(--navy)" }}>
-              <div className="icn" style={{ margin: "0 0 14px", background: "rgba(30,214,160,.15)", color: "var(--green)" }}>
-                ＋
-              </div>
-              <h4 style={{ fontSize: 17, marginBottom: 10 }}>Need something else?</h4>
-              <p style={{ fontSize: "12.5px", color: "#b7c9d6", marginBottom: 16 }}>
+            <div className="cap-detail is-cta">
+              <div className="icn"><ProcessIcon glyph="＋" /></div>
+              <h4>Need something else?</h4>
+              <p>
                 Tell us your product and process constraints. We specify and qualify the right equipment within our group
                 supply network — and take responsibility for the whole line.
               </p>
-              <Link href="/contact/" className="btn btn-primary" style={{ padding: "9px 18px", fontSize: 12 }}>
-                Talk to an Engineer
+              <Link href="/contact/" className="btn btn-primary">
+                Talk to an Engineer <span className="arrow">→</span>
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <section style={{ background: "#fff" }}>
+      <section className="bg-surface">
         <div className="wrap">
           <div className="sec-head">
             <div className="sec-kicker">How We Qualify Equipment</div>
@@ -107,12 +104,12 @@ export default function CapabilitiesPage() {
         </div>
       </section>
 
-      <section className="cta-band" style={{ padding: "44px 0" }}>
+      <section className="cta-band">
         <div className="wrap">
           <h2>Let&apos;s design your line.</h2>
           <p>We&apos;ll match the right processes and equipment to your industry.</p>
           <Link href="/contact/" className="btn btn-primary">
-            Talk to an Engineer
+            Talk to an Engineer <span className="arrow">→</span>
           </Link>
         </div>
       </section>

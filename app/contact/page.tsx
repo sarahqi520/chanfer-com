@@ -48,19 +48,19 @@ export default function ContactPage() {
 
       <section>
         <div className="wrap">
-          <div className="identity-grid" style={{ maxWidth: 900, margin: "0 auto" }}>
-            <div className="entity" style={{ borderTopColor: "var(--green)" }}>
+          <div className="identity-grid narrow-sm">
+            <div className="entity sub">
               <span className="tag">TALK TO US</span>
               <h3>Direct contact</h3>
               <div className="cn">直接联系</div>
-              <p style={{ lineHeight: 2.1 }}>
+              <p className="contact-list">
                 <b>Email</b> —{" "}
-                <a href={`mailto:${GROUP.email}`} style={{ color: "var(--green-d)" }}>
+                <a href={`mailto:${GROUP.email}`}>
                   {GROUP.email}
                 </a>
                 <br />
                 <b>Tel / WeChat</b> —{" "}
-                <a href={`tel:${GROUP.telHref}`} style={{ color: "var(--green-d)" }}>
+                <a href={`tel:${GROUP.telHref}`}>
                   {GROUP.tel}
                 </a>
                 <br />
@@ -72,7 +72,7 @@ export default function ContactPage() {
               <span className="tag">WHAT TO TELL US</span>
               <h3>Help us understand your project</h3>
               <div className="cn">告诉我们这些信息，回复更快</div>
-              <p style={{ lineHeight: 2 }}>
+              <p className="guide-list">
                 · Your product and packaging format
                 <br />
                 · Target output (bottles / packs per hour)
@@ -83,26 +83,16 @@ export default function ContactPage() {
               <div className="meta">We&apos;ll respond with an industry-specific solution.</div>
             </div>
           </div>
-          <div
-            style={{
-              maxWidth: 900,
-              margin: "26px auto 0",
-              background: "#fff",
-              border: "1px solid var(--line)",
-              borderRadius: 14,
-              padding: "26px 30px",
-              boxShadow: "var(--shadow)",
-            }}
-          >
-            <h3 style={{ fontSize: 17, marginBottom: 12 }}>Our companies</h3>
-            <p style={{ fontSize: "13.5px", color: "#4b5a6d", lineHeight: 1.9 }}>
+          <div className="info-panel mt-block">
+            <h3>Our companies</h3>
+            <p>
               <b>Guangzhou Chanfer Intelligent Equipment Co., Ltd</b> — subsidiary, international sales &amp; project
               integration (established 2025-04-30).
               <br />
               <b>Dongguan Chanfer Intelligent Packing Technology Co., Ltd</b> — parent company, manufacturing &amp; R&amp;D
               base (founded 2011-01-21).
             </p>
-            <p style={{ fontSize: 12, color: "var(--sub)", marginTop: 10 }}>
+            <p className="fine">
               One group, one brand, one contract, one accountable partner. &nbsp;一个集团、一个品牌、一个合同主体、一个责任方。
             </p>
           </div>
