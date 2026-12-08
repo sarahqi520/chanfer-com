@@ -1,234 +1,256 @@
+/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import ProcessIcon from "@/components/Icons";
-import { GROUP, industries, capabilities, howWeWork, whyUs, entities } from "@/lib/data";
+import { IndustryIcon } from "@/components/Icons";
+import {
+  GROUP,
+  industries,
+  capabilities,
+  howWeWork,
+  trustBadges,
+} from "@/lib/data";
+
+export const metadata = {
+  robots: { index: true, follow: true },
+};
 
 export default function HomePage() {
+  const liveIndustries = industries.filter((ind) => ind.live && ind.url);
+  const plannedIndustries = industries.filter((ind) => !ind.live);
+
   return (
     <>
-      {/* hero */}
-      <section className="hero">
+      {/* ① HERO — full-bleed Dongguan workshop, SCRIM-HERO-HD */}
+      <section className="hero hero--photo">
         <div className="wrap inner">
           <div className="hero-copy">
             <span className="eyebrow">CHANFER Group · Industry-Specific Packaging Solutions</span>
-            <h1>
-              We don&apos;t just sell machines.
-              <br />
-              <em>We understand your industry.</em>
+            <h1 className="hero-title">
+              We don&apos;t just sell machines.{" "}
+              <span className="hero-title__accent">We understand your industry.</span>
             </h1>
             <p className="cn">{GROUP.claimCn}</p>
             <p className="lead">
-              From a real manufacturing base in Dongguan since 2011, we integrate the best of Chinese packaging equipment
-              capabilities and reconfigure them by industry — delivering turnkey lines built around how our customers actually produce.
+              We build packaging lines around how your industry produces — from our own base in Dongguan since {GROUP.rootsSince}.
             </p>
             <div className="hero-actions">
-              <Link href="/capabilities/" className="btn btn-primary">
-                Explore Our Capabilities <span className="arrow">→</span>
+              <Link href="/contact/" className="btn btn-primary">
+                Talk to an Engineer <span className="arrow">→</span>
               </Link>
-              <Link href="/group/" className="btn btn-ghost">
-                Discover the Group <span className="arrow">→</span>
+              <Link href="/capabilities/" className="btn btn-ghost">
+                Explore Our Capabilities <span className="arrow">→</span>
               </Link>
             </div>
           </div>
+        </div>
 
-          <div className="hero-visual" aria-hidden="true">
-            <div className="hv-head">
-              <span className="hv-title">One complete capability map</span>
-              <span className="hv-live">5 CORE PROCESSES</span>
+        <span className="hero-fig">Fig. 01 — Dongguan workshop · CHANFER Group</span>
+
+        <div className="wrap">
+          <div className="hero-stats">
+            <div className="hero-stat">
+              <div className="v">{GROUP.rootsSince}</div>
+              <div className="l">Manufacturing roots</div>
+              <div className="lc">制造根基</div>
             </div>
-            <div className="hv-flow">
-              {capabilities.map((c) => (
-                <div key={c.name} className="hv-node">
-                  <div className="hv-ic"><ProcessIcon glyph={c.icon} /></div>
-                  <span className="hv-lb">{c.name}</span>
-                </div>
-              ))}
+            <div className="hero-stat">
+              <div className="v"><em>{GROUP.patents}</em></div>
+              <div className="l">Patents</div>
+              <div className="lc">自主专利</div>
             </div>
-            <div className="hv-foot">
-              <div className="hv-stat"><b>{GROUP.patents}</b><span>Patents</span></div>
-              <div className="hv-stat"><b>{GROUP.rootsSince}</b><span>Manufacturing since</span></div>
-              <div className="hv-stat"><b>6</b><span>Industries</span></div>
+            <div className="hero-stat">
+              <div className="v">{GROUP.clients}</div>
+              <div className="l">Clients worldwide</div>
+              <div className="lc">全球客户</div>
+            </div>
+            <div className="hero-stat">
+              <div className="v">{industries.length}</div>
+              <div className="l">Industry verticals</div>
+              <div className="lc">覆盖应用领域</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* stats */}
-      <div className="stats-band">
-        <div className="wrap grid">
-          <div className="stat">
-            <div className="v">2011</div>
-            <div className="l">Manufacturing roots</div>
-            <div className="lc">制造根基 · 15 年</div>
-          </div>
-          <div className="stat">
-            <div className="v">{GROUP.patents}</div>
-            <div className="l">Patents</div>
-            <div className="lc">自主专利</div>
-          </div>
-          <div className="stat">
-            <div className="v">{GROUP.clients}</div>
-            <div className="l">Clients worldwide</div>
-            <div className="lc">全球客户</div>
-          </div>
-          <div className="stat">
-            <div className="v">6</div>
-            <div className="l">Industry verticals</div>
-            <div className="lc">覆盖应用领域</div>
-          </div>
+      {/* ② STATEMENT — the only full statement on the site */}
+      <section className="statement statement--photo">
+        <div className="wrap">
+          <h2>One group, one brand, one contract, one accountable partner.</h2>
+          <p className="statement__body">
+            Dongguan builds. Guangzhou sells and integrates.
+            <br />
+            Two legally distinct companies. One responsible party.
+          </p>
+          <p className="cn">一个集团、一个品牌、一个合同主体、一个责任方</p>
         </div>
-      </div>
+      </section>
 
-      {/* who we are */}
+      {/* ③ WHO WE ARE — one sentence + two real proof images */}
       <section>
         <div className="wrap">
           <div className="sec-head">
-            <div className="sec-kicker">Who We Are</div>
-            <h2>
-              One group. Two entities. <br />
-              One accountable partner.
-            </h2>
+            <span className="kicker">Who We Are</span>
+            <h2>Manufacturing at the core.</h2>
             <p>
-              CHANFER is a manufacturing-backed group. Our Dongguan company is the factory and R&amp;D base; our Guangzhou company
-              handles international sales and project integration. You deal with one brand, one contract, one responsible party.
+              Our Dongguan factory, our engineering team and {GROUP.patents} patents sit behind every line we deliver.
             </p>
           </div>
-          <div className="identity-grid">
-            {entities.map((e) => (
-              <div key={e.name} className={`entity${e.sub ? " sub" : ""}`}>
-                <span className="tag">{e.tag}</span>
-                <h3>{e.name}</h3>
-                <div className="cn">{e.nameCn}</div>
-                <p>{e.desc}</p>
-                <div className="meta">{e.meta}</div>
-              </div>
-            ))}
+
+          <div className="proof-grid">
+            <figure className="proof proof--wide">
+              <img
+                src="/images/factory.webp"
+                alt="CHANFER manufacturing base in Dongguan"
+                loading="lazy"
+              />
+              <figcaption>
+                <span className="pf-num">01</span>
+                <span>Group manufacturing base · Dongguan</span>
+                <em>东莞制造基地</em>
+              </figcaption>
+            </figure>
+            <figure className="proof">
+              <img
+                src="/images/workshop.webp"
+                alt="CHANFER assembly and testing workshop"
+                loading="lazy"
+              />
+              <figcaption>
+                <span className="pf-num">02</span>
+                <span>Assembly &amp; testing workshop</span>
+                <em>装配与测试车间</em>
+              </figcaption>
+            </figure>
           </div>
-          <div className="one-line">
-            One group, one brand, <b>one contract, one accountable partner.</b>
-            <span>一个集团、一个品牌、一个合同主体、一个责任方</span>
-          </div>
+
+          <Link href="/group/" className="btn-link">
+            How the group is structured <span className="arrow">→</span>
+          </Link>
         </div>
       </section>
 
-      {/* how we work */}
-      <section className="bg-surface">
+      {/* ④ HOW WE WORK — dark band with low-opacity workshop detail */}
+      <section className="section-dark with-detail-photo">
         <div className="wrap">
-          <div className="sec-head center">
-            <div className="sec-kicker">How We Work</div>
+          <div className="sec-head">
+            <span className="kicker kicker--light">How We Work</span>
             <h2>Not a machine catalogue. An industry solution.</h2>
-            <p>We start from your product and production reality — not from a list of equipment.</p>
+            <p>We start from your product and production reality.</p>
           </div>
-          <div className="steps">
-            {howWeWork.map((s) => (
-              <div key={s.num} className="step">
-                <div className="num">{s.num}</div>
-                <h4>{s.title}</h4>
-                <p>{s.desc}</p>
-                <span className="cn">{s.cn}</span>
+          <div className="timeline">
+            {howWeWork.map((step) => (
+              <div key={step.num} className="tl-step">
+                <div className="num">{step.num}</div>
+                <h4>{step.title}</h4>
+                <p>{step.desc}</p>
+                <span className="cn">{step.cn}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* industries */}
+      {/* ⑤ INDUSTRIES — two live sites, four planned text labels */}
       <section id="industries">
         <div className="wrap">
           <div className="sec-head">
-            <div className="sec-kicker">Industries We Serve</div>
+            <span className="kicker">Industries We Serve</span>
             <h2>Dedicated solutions, built per industry.</h2>
-            <p>
-              Each industry has its own production logic, compliance demands and search language — so each gets a dedicated
-              solution site and content, not a generic equipment list.
-            </p>
+            <p>Each industry has its own production logic. Each gets its own solution site.</p>
           </div>
-          <div className="ind-grid">
-            {industries.map((ind) => {
-              const inner = (
-                <>
-                  <div className="top">
-                    <div className="ic">{ind.live ? "LIVE · 已上线" : "PLANNED · 规划中"}</div>
-                    <h3>{ind.title}</h3>
-                    <div className="cn">{ind.cn}</div>
-                  </div>
-                  <div className="body">
-                    <p>{ind.desc}</p>
-                    <div className="kw">{ind.keywords}</div>
-                  </div>
-                  <div className="foot">
-                    <span>{ind.domain}</span>
-                    <span>{ind.live ? "↗" : <span className="soon">Coming soon</span>}</span>
-                  </div>
-                </>
-              );
-              return ind.live && ind.url ? (
-                <a key={ind.domain} className="ind-card" href={ind.url} target="_blank" rel="noopener">
-                  {inner}
-                </a>
-              ) : (
-                <div key={ind.domain} className="ind-card">
-                  {inner}
+
+          <div className="ind-grid ind-grid--featured">
+            {liveIndustries.map((ind, i) => (
+              <a
+                key={ind.domain}
+                className="ind-card is-live"
+                href={ind.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${ind.title}, ${ind.domain} — opens in a new tab`}
+              >
+                <div className="ind-visual">
+                  <img className="iv-photo" src={ind.photo} alt="" loading="lazy" />
+                  <span className="iv-idx">0{i + 1}</span>
+                  <span className="iv-status">LIVE</span>
+                  <span className="iv-glyph"><IndustryIcon domain={ind.domain} /></span>
                 </div>
-              );
-            })}
+                <div className="top">
+                  <h3>{ind.title}</h3>
+                  <div className="cn">{ind.cn}</div>
+                </div>
+                <div className="body"><p>{ind.desc}</p></div>
+                <div className="foot">
+                  <span>{ind.domain}</span>
+                  <span>Visit site →</span>
+                </div>
+              </a>
+            ))}
           </div>
+
+          <div className="planned-list" aria-label="Industry sites in preparation">
+            {plannedIndustries.map((ind) => (
+              <span key={ind.domain} className="planned-item">
+                {ind.title} <span className="cn">{ind.cn}</span>
+                <span className="badge-soon">Coming soon</span>
+              </span>
+            ))}
+          </div>
+          <p className="planned-note">Four more industry sites are in preparation.</p>
         </div>
       </section>
 
-      {/* capability map teaser */}
+      {/* ⑥ CAPABILITY RAIL — five labels + one wide real line image */}
       <section className="bg-surface">
         <div className="wrap">
           <div className="sec-head">
-            <div className="sec-kicker">Equipment Capability Map</div>
-            <h2>One complete capability map, across every process.</h2>
-            <p>We organise equipment by what it does — not by brand. This is the map we use to build your line.</p>
+            <span className="kicker">Equipment Capability Map</span>
+            <h2>One capability map. Every process.</h2>
+            <p>We organise equipment by what it does. Not by brand.</p>
           </div>
-          <div className="cap-grid">
-            {capabilities.map((c) => (
-              <div key={c.name} className="cap">
-                <div className="icn"><ProcessIcon glyph={c.icon} /></div>
-                <h4>{c.name}</h4>
-                <ul>
-                  {c.items.map((i) => (
-                    <li key={i}>{i}</li>
-                  ))}
-                </ul>
-                <div className="cn">{c.cn}</div>
-              </div>
+
+          <figure className="wide-figure">
+            <img
+              src="/images/factory-floor-wide.webp"
+              alt="Packaging equipment array on the CHANFER production floor"
+              loading="lazy"
+            />
+            <figcaption>
+              <span className="wf-num">05</span>
+              <span>From filling to inspection — one continuous line</span>
+              <em>灌装到检测，整线贯通</em>
+            </figcaption>
+          </figure>
+
+          <div className="cap-rail cap-rail--labels" aria-label="Five core processes">
+            {capabilities.map((capability) => (
+              <span key={capability.name} className="cap-label">{capability.name}</span>
             ))}
           </div>
+
           <div className="action-center">
             <Link href="/capabilities/" className="btn btn-outline-dark">
-              View Full Capability Map <span className="arrow">→</span>
+              View the Full Capability Map <span className="arrow">→</span>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* why us */}
-      <section>
-        <div className="wrap split">
-          <div className="visual">
-            <h3>We take responsibility for the whole line.</h3>
-            <p>Not just machines. Not just a quote. An industry solution engineered, delivered and supported by one accountable group.</p>
-            <p className="cn">从选型到交钥匙，一个集团对整线负全责。</p>
-          </div>
-          <ul className="check-list">
-            {whyUs.map((w) => (
-              <li key={w.b}>
-                <b>{w.b}</b> — {w.d}
-                <span className="cn">{w.cn}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="cta-band">
+      {/* ⑦ TRUST + CTA — four dividers, one conversation */}
+      <section className="cta-band cta-band--trust">
         <div className="wrap">
+          <div className="trust-row">
+            {trustBadges.map((badge) => (
+              <div key={badge.num} className="badge-trust">
+                <span className="num">{badge.num}</span>
+                <b>{badge.title}</b>
+                <span className="desc">{badge.desc}</span>
+              </div>
+            ))}
+          </div>
           <h2>Let&apos;s talk about your line.</h2>
-          <p>Tell us your product, target output and market — we&apos;ll come back with an industry-specific solution.</p>
+          <p>
+            Tell us your product, target output and market. We&apos;ll come back with an industry-specific solution.
+          </p>
           <Link href="/contact/" className="btn btn-primary">
             Talk to an Engineer <span className="arrow">→</span>
           </Link>

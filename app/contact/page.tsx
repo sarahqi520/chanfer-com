@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import Script from "next/script";
-import { GROUP } from "@/lib/data";
+import EnquiryMailto from "@/components/EnquiryMailto";
+import { GROUP, entities } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Contact CHANFER Group",
+  title: { absolute: "Contact CHANFER Group — Talk to an Engineer" },
   description:
-    "Contact CHANFER Group about your packaging line. One group, one contract, one accountable partner. Tel/WeChat +86 130 6098 5132, WhatsApp +86 187 1891 6678.",
+    "Tell us your product, target output and market. Get an industry-specific solution. Tel/WeChat +86 130 6098 5132, WhatsApp +86 187 1891 6678.",
+  robots: { index: true, follow: true },
   alternates: { canonical: "/contact/" },
   openGraph: {
-    title: "Contact CHANFER Group",
-    description: "Tell us your product and target output — we'll come back with an industry-specific solution.",
+    title: "Talk to an Engineer — CHANFER Group",
+    description: "Tell us your product, target output and market. We'll come back with an industry-specific solution.",
     url: "/contact/",
   },
 };
@@ -21,20 +22,35 @@ const contactSchema = {
   url: "https://chanfer.com/contact/",
   mainEntity: {
     "@type": "Organization",
-    name: "CHANFER Group",
-    telephone: "+86-130-6098-5132",
-    email: "sarah@gzchanfer.com",
+    name: GROUP.name,
+    email: GROUP.email,
+    telephone: GROUP.tel,
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: GROUP.tel,
+    email: GROUP.email,
+    contactType: "sales",
   },
 };
+
+const whatToTellUs = [
+  "Your product and packaging format",
+  "Target output (bottles / packs per hour)",
+  "Your target market and compliance needs",
+  "Whether you need a single machine or a full line",
+];
 
 export default function ContactPage() {
   return (
     <>
-      <Script id="contact-schema" type="application/ld+json" strategy="beforeInteractive">
-        {JSON.stringify(contactSchema)}
-      </Script>
+      <script
+        id="contact-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
+      />
 
-      <section className="page-hero">
+      <section className="page-hero page-hero--photo page-hero--contact">
         <div className="wrap">
           <span className="eyebrow">Contact Us</span>
           <h1>Let&apos;s talk about your line.</h1>
@@ -54,17 +70,19 @@ export default function ContactPage() {
               <h3>Direct contact</h3>
               <div className="cn">直接联系</div>
               <p className="contact-list">
-                <b>Email</b> —{" "}
-                <a href={`mailto:${GROUP.email}`}>
-                  {GROUP.email}
-                </a>
+                <b>Email</b> — <a href={`mailto:${GROUP.email}`}>{GROUP.email}</a>
                 <br />
-                <b>Tel / WeChat</b> —{" "}
-                <a href={`tel:${GROUP.telHref}`}>
-                  {GROUP.tel}
-                </a>
+                <b>Tel / WeChat</b> — <a href={`tel:${GROUP.telHref}`}>{GROUP.tel}</a>
                 <br />
-                <b>WhatsApp</b> — {GROUP.whatsapp}
+                <b>WhatsApp</b> —{" "}
+                <a
+                  href="https://wa.me/8618718916678"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`WhatsApp ${GROUP.whatsapp} — opens in a new tab`}
+                >
+                  {GROUP.whatsapp}
+                </a>
               </p>
               <div className="meta">One point of contact from enquiry to after-sales · 一个联系人对接到底</div>
             </div>
@@ -73,28 +91,35 @@ export default function ContactPage() {
               <h3>Help us understand your project</h3>
               <div className="cn">告诉我们这些信息，回复更快</div>
               <p className="guide-list">
-                · Your product and packaging format
-                <br />
-                · Target output (bottles / packs per hour)
-                <br />
-                · Your target market and compliance needs
-                <br />· Whether you need a single machine or a full line
+                {whatToTellUs.map((line) => (
+                  <span key={line} className="guide-line">· {line}<br /></span>
+                ))}
               </p>
               <div className="meta">We&apos;ll respond with an industry-specific solution.</div>
             </div>
           </div>
-          <div className="info-panel mt-block">
+        </div>
+      </section>
+
+      <section className="bg-surface">
+        <div className="wrap narrow">
+          <EnquiryMailto />
+        </div>
+      </section>
+
+      <section>
+        <div className="wrap">
+          <div className="info-panel">
             <h3>Our companies</h3>
             <p>
-              <b>Guangzhou Chanfer Intelligent Equipment Co., Ltd</b> — subsidiary, international sales &amp; project
-              integration (established 2025-04-30).
-              <br />
-              <b>Dongguan Chanfer Intelligent Packing Technology Co., Ltd</b> — parent company, manufacturing &amp; R&amp;D
-              base (founded 2011-01-21).
+              {entities.map((entity) => (
+                <span key={entity.name}>
+                  <b>{entity.name}</b> — {entity.sub ? "subsidiary, international sales & project integration" : "parent company, manufacturing & R&D base"} ({entity.sub ? "established" : "founded"} {entity.foundingDate}).
+                  <br />
+                </span>
+              ))}
             </p>
-            <p className="fine">
-              One group, one brand, one contract, one accountable partner. &nbsp;一个集团、一个品牌、一个合同主体、一个责任方。
-            </p>
+            <p className="fine">Two entities under one brand. Dongguan builds; Guangzhou is your point of contact.</p>
           </div>
         </div>
       </section>

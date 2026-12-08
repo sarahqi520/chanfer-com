@@ -1,17 +1,18 @@
+/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
 import ProcessIcon from "@/components/Icons";
 import { capabilityDetails } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Equipment Capability Map",
+  title: { absolute: "Packaging Line Engineering — CHANFER Group" },
   description:
-    "CHANFER's equipment capability map, organised by process — filling, capping, labelling, end-of-line and inspection. We select and qualify equipment to group standards for every industry.",
+    "Packaging line engineering by process, not brand: filling to inspection, specified to one standard and qualified for your industry.",
+  robots: { index: true, follow: true },
   alternates: { canonical: "/capabilities/" },
   openGraph: {
-    title: "Equipment Capability Map — CHANFER Group",
-    description: "Organised by what equipment does, not by brand. One complete capability map across every process.",
+    title: "Packaging Line Engineering — CHANFER",
+    description: "One capability map. Every process. Specified to one standard.",
     url: "/capabilities/",
   },
 };
@@ -19,9 +20,14 @@ export const metadata: Metadata = {
 const capabilitySchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  name: "Equipment Capability Map",
+  name: "Packaging Line Engineering",
   url: "https://chanfer.com/capabilities/",
-  description: "Packaging equipment capabilities organised by process.",
+  description: "Five packaging processes specified and qualified to one group standard.",
+  hasPart: capabilityDetails.map((capability) => ({
+    "@type": "Thing",
+    name: capability.name,
+    alternateName: capability.cn,
+  })),
 };
 
 const qualificationSteps = [
@@ -34,37 +40,49 @@ const qualificationSteps = [
 export default function CapabilitiesPage() {
   return (
     <>
-      <Script id="capability-schema" type="application/ld+json" strategy="beforeInteractive">
-        {JSON.stringify(capabilitySchema)}
-      </Script>
+      <script
+        id="capability-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(capabilitySchema) }}
+      />
 
-      <section className="page-hero">
+      <section className="page-hero page-hero--photo page-hero--detail">
         <div className="wrap">
           <span className="eyebrow">Equipment Capability Map</span>
-          <h1>One complete capability map, across every process.</h1>
-          <p>
-            We organise equipment by what it does — not by brand. For each process we define what it must achieve, the
-            precision range, the industries it serves, available configurations and the quality bar it must clear.
-          </p>
+          <h1>One capability map. Every process.</h1>
+          <p>We organise equipment by what it does — not by brand — and set one standard for every process.</p>
           <p className="cn">按工艺能力组织设备，而非按品牌</p>
         </div>
       </section>
 
       <section>
         <div className="wrap">
+          <figure className="wide-figure">
+            <img
+              src="/images/factory-floor-wide.webp"
+              alt="Stainless steel conveyors and packaging equipment on the CHANFER production floor"
+              loading="lazy"
+            />
+            <figcaption>
+              <span className="wf-num">01</span>
+              <span>Every process, specified to one standard.</span>
+              <em>全工艺段统一选型标准</em>
+            </figcaption>
+          </figure>
+
           <div className="cap-detail-grid">
-            {capabilityDetails.map((c) => (
-              <div key={c.name} className="cap-detail">
-                <div className="icn"><ProcessIcon glyph={c.icon} /></div>
+            {capabilityDetails.map((capability) => (
+              <div key={capability.name} className="cap-detail">
+                <div className="icn"><ProcessIcon glyph={capability.icon} /></div>
                 <h4>
-                  {c.name} <span className="cn-hint">{c.cn}</span>
+                  {capability.name} <span className="cn-hint">{capability.cn}</span>
                 </h4>
                 <ul>
-                  {c.items.map((i) => (
-                    <li key={i}>{i}</li>
+                  {capability.items.map((item) => (
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
-                <div className="note">{c.note}</div>
+                <div className="note">{capability.note}</div>
               </div>
             ))}
             <div className="cap-detail is-cta">
@@ -85,19 +103,19 @@ export default function CapabilitiesPage() {
       <section className="bg-surface">
         <div className="wrap">
           <div className="sec-head">
-            <div className="sec-kicker">How We Qualify Equipment</div>
+            <span className="kicker">How We Qualify Equipment</span>
             <h2>Selection is an engineering discipline.</h2>
             <p>
-              We don&apos;t resell machines from a catalogue. Every piece of equipment in a CHANFER line is specified against
-              your process and qualified to group standards.
+              We don&apos;t resell machines from a catalogue. Every machine is specified against your process and qualified
+              to group standards.
             </p>
           </div>
           <div className="steps">
-            {qualificationSteps.map((s) => (
-              <div key={s.num} className="step">
-                <div className="num">{s.num}</div>
-                <h4>{s.title}</h4>
-                <p>{s.desc}</p>
+            {qualificationSteps.map((step) => (
+              <div key={step.num} className="step">
+                <div className="num">{step.num}</div>
+                <h4>{step.title}</h4>
+                <p>{step.desc}</p>
               </div>
             ))}
           </div>

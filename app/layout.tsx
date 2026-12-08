@@ -1,74 +1,107 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import TopBar from "@/components/TopBar";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { GROUP, entities } from "@/lib/data";
+
+// Self-hosted at build time: removes the render-blocking Google Fonts @import.
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  display: "swap",
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://chanfer.com"),
   title: {
-    default: "CHANFER Group — Packaging Solutions, Engineered Around Your Industry",
+    default: "CHANFER Group — Industry-Specific Packaging Solutions",
     template: "%s — CHANFER Group",
   },
   description:
-    "CHANFER Group is a manufacturing-backed packaging solutions group. With roots in Dongguan since 2011, 100+ patents and 1,000+ clients worldwide, we deliver industry-specific turnkey packaging lines.",
-  keywords: ["packaging solutions group", "packaging machinery manufacturer", "turnkey packaging line", "industry-specific packaging", "CHANFER"],
-  robots: { index: true, follow: true },
+    "Packaging lines built around how your industry produces. Manufacturing roots since 2011, 100+ patents, 1,000+ clients. One group, one accountable partner.",
+  keywords: [
+    "industry-specific packaging solutions",
+    "turnkey packaging line supplier",
+    "packaging solutions for European brands",
+    "packaging line built around your process",
+  ],
   openGraph: {
-    title: "CHANFER Group — We don't just sell machines. We understand your industry.",
-    description: "A manufacturing-backed packaging solutions group with roots since 2011, 100+ patents and 1,000+ clients worldwide.",
+    title: "CHANFER Group — Industry-Specific Packaging Solutions",
+    description:
+      "Packaging lines built around how your industry produces. One group, one accountable partner.",
     type: "website",
     siteName: "CHANFER Group",
     locale: "en_US",
+    url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "CHANFER Group — Packaging Solutions, Engineered Around Your Industry",
-    description: "We don't just sell machines. We understand your industry.",
+    title: "CHANFER Group — Industry-Specific Packaging Solutions",
+    description: GROUP.claim,
   },
   alternates: { canonical: "/" },
 };
 
+// Group-level Organization deliberately has NO foundingDate.
+// The 2011 date belongs to the Dongguan parent entity only.
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "CHANFER Group",
+  name: GROUP.name,
   alternateName: ["CHANFER", "长发"],
   url: "https://chanfer.com/",
-  description: "A manufacturing-backed packaging solutions group delivering industry-specific turnkey packaging lines.",
-  foundingDate: "2011-01-21",
-  numberOfPatents: "100+",
+  description: "A manufacturing-backed group delivering industry-specific turnkey packaging lines.",
+  logo: {
+    "@type": "ImageObject",
+    url: "https://chanfer.com/images/factory.webp",
+    caption: "CHANFER signage at the Dongguan manufacturing base",
+  },
+  image: "https://chanfer.com/images/factory-floor-hero.webp",
+  email: GROUP.email,
+  telephone: GROUP.tel,
+  numberOfPatents: GROUP.patents,
   industry: "Packaging Machinery & Solutions",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Guangzhou",
+    addressRegion: "Guangdong",
+    addressCountry: "CN",
+  },
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: "+86-130-6098-5132",
-    email: "sarah@gzchanfer.com",
+    telephone: GROUP.tel,
+    email: GROUP.email,
     contactType: "sales",
     availableLanguage: ["English", "Chinese", "Japanese", "German", "French", "Spanish", "Italian", "Russian", "Korean"],
   },
-  subOrganization: [
-    {
-      "@type": "Organization",
-      name: "Dongguan Chanfer Intelligent Packing Technology Co., Ltd",
-      foundingDate: "2011-01-21",
+  subOrganization: entities.map((entity) => ({
+    "@type": "Organization",
+    name: entity.name,
+    foundingDate: entity.foundingDate,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: entity.name.split(" ")[0],
+      addressRegion: "Guangdong",
+      addressCountry: "CN",
     },
-    {
-      "@type": "Organization",
-      name: "Guangzhou Chanfer Intelligent Equipment Co., Ltd",
-      foundingDate: "2025-04-30",
-    },
-  ],
+  })),
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const gaId = process.env.NEXT_PUBLIC_GA4_ID;
   return (
-    <html lang="en">
+    <html lang="en" className={inter.variable}>
       <body>
-        <Script id="org-schema" type="application/ld+json" strategy="beforeInteractive">
-          {JSON.stringify(organizationSchema)}
-        </Script>
+        <a className="skip-link" href="#main">Skip to content</a>
+        <script
+          id="org-schema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
         {gaId && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
@@ -79,7 +112,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         )}
         <TopBar />
         <Header />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <Footer />
       </body>
     </html>

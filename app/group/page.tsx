@@ -1,16 +1,18 @@
+/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
+import { IndustryIcon } from "@/components/Icons";
 import { entities, industries } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Our Group & Businesses",
+  title: { absolute: "CHANFER Group Companies & Industry Sites" },
   description:
-    "CHANFER Group companies and industry solution sites — Dongguan manufacturing base, Guangzhou international sales, and dedicated packaging solution sites across industries.",
+    "One group, two companies, six industry verticals. Dongguan manufactures; Guangzhou handles international sales and project integration.",
+  robots: { index: true, follow: true },
   alternates: { canonical: "/group/" },
   openGraph: {
-    title: "Our Group & Businesses — CHANFER Group",
-    description: "One group, one brand, one accountable partner.",
+    title: "CHANFER Group Companies",
+    description: "One group, two companies, six industry verticals.",
     url: "/group/",
   },
 };
@@ -18,92 +20,122 @@ export const metadata: Metadata = {
 const groupSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  name: "Our Group & Businesses",
+  name: "CHANFER Group Companies & Industry Sites",
   url: "https://chanfer.com/group/",
+  mainEntity: {
+    "@type": "Organization",
+    name: "CHANFER Group",
+    subOrganization: entities.map((entity) => ({
+      "@type": "Organization",
+      name: entity.name,
+      foundingDate: entity.foundingDate,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: entity.name.split(" ")[0],
+        addressRegion: "Guangdong",
+        addressCountry: "CN",
+      },
+    })),
+  },
 };
 
 export default function GroupPage() {
   return (
     <>
-      <Script id="group-schema" type="application/ld+json" strategy="beforeInteractive">
-        {JSON.stringify(groupSchema)}
-      </Script>
+      <script
+        id="group-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(groupSchema) }}
+      />
 
-      <section className="page-hero">
+      <section className="page-hero page-hero--photo page-hero--array">
         <div className="wrap">
           <span className="eyebrow">Our Group</span>
-          <h1>One group, two companies, many industries.</h1>
-          <p>A single brand across manufacturing, sales and industry-specific solution sites — so you always know who you&apos;re dealing with.</p>
-          <p className="cn">一个集团，两个实体，覆盖多个行业</p>
+          <h1>One group. Two companies. Six industries.</h1>
+          <p>One brand across manufacturing, sales and six industry verticals.</p>
+          <p className="cn">一个集团，两个实体，覆盖 6 个行业</p>
         </div>
       </section>
 
       <section>
         <div className="wrap">
           <div className="sec-head">
-            <div className="sec-kicker">The Companies</div>
-            <h2>Two entities, one accountable group.</h2>
+            <span className="kicker">The Companies</span>
+            <h2>Two entities. One accountable group.</h2>
           </div>
           <div className="identity-grid">
-            {entities.map((e) => (
-              <div key={e.name} className={`entity${e.sub ? " sub" : ""}`}>
-                <span className="tag">{e.tag}</span>
-                <h3>{e.name}</h3>
-                <div className="cn">{e.nameCn.replace(" · 母公司", "").replace(" · 子公司", "")}</div>
-                <p>{e.desc}</p>
-                <div className="meta">
-                  {e.sub ? "Established 2025-04-30 · 国际销售与项目集成" : "Founded 2011-01-21 · 制造与研发基地"}
-                </div>
+            {entities.map((entity, i) => (
+              <div key={entity.name} className={`entity${entity.sub ? " sub" : ""}`}>
+                <span className="e-num">0{i + 1}</span>
+                <span className="tag">{entity.tag}</span>
+                <h3>{entity.name}</h3>
+                <div className="cn">{entity.nameCn}</div>
+                <p>{entity.desc}</p>
+                <div className="meta">{entity.dateLabel}</div>
               </div>
             ))}
           </div>
-          <div className="one-line">
-            One group, one brand, <b>one contract, one accountable partner.</b>
-            <span>一个集团、一个品牌、一个合同主体、一个责任方</span>
-          </div>
+          <p className="planned-note">Two entities, one brand, one point of contact.</p>
         </div>
       </section>
 
       <section className="bg-surface">
         <div className="wrap">
           <div className="sec-head">
-            <div className="sec-kicker">Industry Solution Sites</div>
+            <span className="kicker">Industry Solution Sites</span>
             <h2>Dedicated sites, built for each industry.</h2>
-            <p>
-              Each site speaks its industry&apos;s language and goes deep on that industry&apos;s process, equipment and
-              compliance — all under one group.
-            </p>
+            <p>Each site speaks its industry&apos;s language, all under one group.</p>
           </div>
+
+          <figure className="wide-figure">
+            <img
+              src="/images/line-straight.webp"
+              alt="CHANFER packaging line configured for a specific industry"
+              loading="lazy"
+            />
+            <figcaption>
+              <span className="wf-num">03</span>
+              <span>One capability map, configured per industry.</span>
+              <em>按行业重组工艺路径</em>
+            </figcaption>
+          </figure>
+
           <div className="ind-grid">
-            {industries.map((ind) => {
+            {industries.map((industry, i) => {
               const inner = (
                 <>
+                  <div className="ind-visual">
+                    <img className="iv-photo" src={industry.photo} alt="" loading="lazy" />
+                    <span className="iv-idx">0{i + 1}</span>
+                    <span className="iv-status">{industry.live ? "LIVE" : "PLANNED"}</span>
+                    <span className="iv-glyph"><IndustryIcon domain={industry.domain} /></span>
+                  </div>
                   <div className="top">
-                    <div className="ic">{ind.title.toUpperCase()}</div>
-                    <h3>{ind.domain}</h3>
-                    <div className="cn">{ind.cn}</div>
+                    <h3>{industry.domain}</h3>
+                    <div className="cn">{industry.title} · {industry.cn}</div>
                   </div>
-                  <div className="body">
-                    <p>{ind.desc}</p>
-                  </div>
+                  <div className="body"><p>{industry.desc}</p></div>
                   <div className="foot">
+                    <span>{industry.domain}</span>
                     <span>
-                      {ind.live ? (
-                        "Visit site"
-                      ) : (
-                        <span className="badge-soon">Coming soon</span>
-                      )}
+                      {industry.live ? "Visit site →" : <span className="badge-soon">Coming soon</span>}
                     </span>
-                    <span>{ind.live ? "↗" : ""}</span>
                   </div>
                 </>
               );
-              return ind.live && ind.url ? (
-                <a key={ind.domain} className="ind-card" href={ind.url} target="_blank" rel="noopener">
+              return industry.live && industry.url ? (
+                <a
+                  key={industry.domain}
+                  className="ind-card is-live"
+                  href={industry.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${industry.title}, ${industry.domain} — opens in a new tab`}
+                >
                   {inner}
                 </a>
               ) : (
-                <div key={ind.domain} className="ind-card">
+                <div key={industry.domain} className="ind-card">
                   {inner}
                 </div>
               );
@@ -115,7 +147,7 @@ export default function GroupPage() {
       <section className="cta-band">
         <div className="wrap">
           <h2>Not sure which solution fits?</h2>
-          <p>Describe your product and we&apos;ll point you to the right team.</p>
+          <p>Describe your product. We&apos;ll point you to the right team.</p>
           <Link href="/contact/" className="btn btn-primary">
             Talk to an Engineer <span className="arrow">→</span>
           </Link>

@@ -22,6 +22,10 @@ export type Entity = {
   desc: string;
   meta: string;
   sub?: boolean;
+  // Schema-safe dates. Only the two legal entities carry a foundingDate;
+  // CHANFER Group itself deliberately has none.
+  foundingDate: string;
+  dateLabel: string;
 };
 
 export const entities: Entity[] = [
@@ -31,6 +35,8 @@ export const entities: Entity[] = [
     nameCn: "东莞市长发智能包装科技有限公司 · 母公司",
     desc: "The group's manufacturing and R&D foundation — in-house engineering, production capacity and the patent portfolio behind every solution we deliver.",
     meta: "Founded 2011 · 100+ patents · 制造与研发基地",
+    foundingDate: "2011-01-21",
+    dateLabel: "Founded 2011-01-21 · 制造与研发基地",
   },
   {
     tag: "SUBSIDIARY · INTERNATIONAL SALES",
@@ -39,6 +45,8 @@ export const entities: Entity[] = [
     desc: "Responsible for international sales and turnkey project integration — your single point of contact from first enquiry through commissioning and after-sales.",
     meta: "Established 2025 · 国际销售与项目集成",
     sub: true,
+    foundingDate: "2025-04-30",
+    dateLabel: "Established 2025-04-30 · 国际销售与项目集成",
   },
 ];
 
@@ -50,6 +58,8 @@ export type Industry = {
   domain: string;
   url?: string;
   live: boolean;
+  // Decorative card image; mapping follows content-plan.md §3.2.
+  photo: string;
 };
 
 export const industries: Industry[] = [
@@ -61,6 +71,7 @@ export const industries: Industry[] = [
     domain: "chanferpack.com",
     url: "https://www.chanferpack.com/",
     live: true,
+    photo: "/images/process-06.webp",
   },
   {
     title: "Cards & Board Games",
@@ -70,6 +81,7 @@ export const industries: Industry[] = [
     domain: "chanfercard.com",
     url: "https://chanfercard.com/",
     live: true,
+    photo: "/images/process-05.webp",
   },
   {
     title: "Pharmaceutical",
@@ -78,6 +90,7 @@ export const industries: Industry[] = [
     keywords: "pharmaceutical packaging line · GMP filling · vial packaging",
     domain: "chanferpharma.com",
     live: false,
+    photo: "/images/process-03.webp",
   },
   {
     title: "Sauces & Pastes",
@@ -86,6 +99,7 @@ export const industries: Industry[] = [
     keywords: "sauce filling machine · paste filling line · viscous filling",
     domain: "chanfersauce.com",
     live: false,
+    photo: "/images/process-01.webp",
   },
   {
     title: "Beverages",
@@ -94,6 +108,7 @@ export const industries: Industry[] = [
     keywords: "beverage filling machine · bottled water line · carbonated filling",
     domain: "chanferbeverage.com",
     live: false,
+    photo: "/images/process-06.webp",
   },
   {
     title: "Solid Food",
@@ -102,6 +117,7 @@ export const industries: Industry[] = [
     keywords: "food packaging line · snack packaging · tray sealing",
     domain: "chanferfood.com",
     live: false,
+    photo: "/images/process-01.webp",
   },
 ];
 
@@ -247,6 +263,15 @@ export const howWeWork = [
     desc: "Lifecycle support, spare parts, remote diagnostics and continuous optimisation.",
     cn: "全生命周期服务",
   },
+];
+
+// Home page trust strip — compressed from whyUs to 4 scannable badges
+// (content-plan.md §2.1, block 3). No cards, no extra claims.
+export const trustBadges = [
+  { num: "01", title: `Manufacturing since ${GROUP.rootsSince}`, desc: "Our own factory in Dongguan." },
+  { num: "02", title: `${GROUP.patents} patents`, desc: "Built into every line we deliver." },
+  { num: "03", title: `${GROUP.clients} clients`, desc: "Served across international markets." },
+  { num: "04", title: "Turnkey delivery", desc: "Design, FAT, install, train." },
 ];
 
 export const whyUs = [

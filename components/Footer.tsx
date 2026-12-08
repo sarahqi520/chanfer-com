@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GROUP } from "@/lib/data";
+import { GROUP, industries } from "@/lib/data";
 
 export default function Footer() {
   return (
@@ -13,7 +13,7 @@ export default function Footer() {
                 CHANFER<small>GROUP</small>
               </span>
             </Link>
-            <p>A manufacturing-backed packaging solutions group. We don&apos;t just sell machines — we understand your industry.</p>
+            <p>{GROUP.claim}</p>
           </div>
           <div className="footer-col">
             <h4>Group</h4>
@@ -24,20 +24,36 @@ export default function Footer() {
           </div>
           <div className="footer-col">
             <h4>Industries</h4>
-            <a href="https://www.chanferpack.com/" target="_blank" rel="noopener">
-              Home &amp; Personal Care
-            </a>
-            <a href="https://chanfercard.com/" target="_blank" rel="noopener">
-              Cards &amp; Board Games
-            </a>
-            <a href="/#industries">Pharmaceutical</a>
-            <a href="/#industries">Food &amp; Beverage</a>
+            {industries.map((industry) =>
+              industry.live && industry.url ? (
+                <a
+                  key={industry.domain}
+                  href={industry.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${industry.title} — opens in a new tab`}
+                >
+                  {industry.title}
+                </a>
+              ) : (
+                <span key={industry.domain} className="cn">
+                  {industry.title} · Coming soon
+                </span>
+              ),
+            )}
           </div>
           <div className="footer-col">
             <h4>Contact</h4>
             <a href={`tel:${GROUP.telHref}`}>{GROUP.tel}</a>
             <a href={`mailto:${GROUP.email}`}>{GROUP.email}</a>
-            <span className="cn">WhatsApp: {GROUP.whatsapp}</span>
+            <a
+              href="https://wa.me/8618718916678"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`WhatsApp ${GROUP.whatsapp} — opens in a new tab`}
+            >
+              WhatsApp {GROUP.whatsapp}
+            </a>
             <span className="cn">Guangzhou · Dongguan, China</span>
           </div>
         </div>
@@ -45,7 +61,7 @@ export default function Footer() {
           <span>
             © 2026 CHANFER Group. Dongguan Chanfer Intelligent Packing Technology Co., Ltd · Guangzhou Chanfer Intelligent Equipment Co., Ltd
           </span>
-          <span>We don&apos;t just sell machines. We understand your industry.</span>
+          <span>One group, one brand, one contract, one accountable partner.</span>
         </div>
       </div>
     </footer>

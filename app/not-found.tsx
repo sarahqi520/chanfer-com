@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <section className="page-hero not-found">
+    <section className="page-hero not-found page-hero--photo page-hero--array">
       <div className="wrap">
         <span className="eyebrow">404 · Page Not Found</span>
         <h1>This page doesn&apos;t exist.</h1>
