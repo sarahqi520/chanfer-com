@@ -46,12 +46,17 @@ export default function CapabilitiesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(capabilitySchema) }}
       />
 
-      <section className="page-hero page-hero--photo page-hero--detail">
-        <div className="wrap">
-          <span className="eyebrow">Equipment Capability Map</span>
-          <h1>One capability map. Every process.</h1>
-          <p>We organise equipment by what it does — not by brand — and set one standard for every process.</p>
-          <p className="cn">按工艺能力组织设备，而非按品牌</p>
+      <section className="page-hero page-hero--photo page-hero--detail" aria-labelledby="page-h1">
+        <div className="photo-band page-hero-band">
+          <img src="/images/factory-floor-detail.webp" alt="CHANFER 车间设备细节实景" loading="eager" />
+        </div>
+        <div className="text-zone page-hero-text">
+          <div className="wrap">
+            <span className="eyebrow">Equipment Capability Map</span>
+            <h1 id="page-h1">One capability map. Every process.</h1>
+            <p>We organise equipment by what it does — not by brand — and set one standard for every process.</p>
+            <p className="cn">按工艺能力组织设备，而非按品牌</p>
+          </div>
         </div>
       </section>
 
@@ -119,6 +124,9 @@ export default function CapabilitiesPage() {
               </div>
             ))}
           </div>
+          <Link href="/credentials/" className="btn-link">
+            See the company&apos;s own certificates <span className="arrow">→</span>
+          </Link>
         </div>
       </section>
 

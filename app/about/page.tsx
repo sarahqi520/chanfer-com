@@ -65,12 +65,17 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
       />
 
-      <section className="page-hero page-hero--photo page-hero--factory">
-        <div className="wrap">
-          <span className="eyebrow">About Us</span>
-          <h1>Manufacturing-backed. Industry-focused.</h1>
-          <p>We start with your industry and engineer the line around your process.</p>
-          <p className="cn">以制造为根基的行业解决方案集团</p>
+      <section className="page-hero page-hero--photo page-hero--factory" aria-labelledby="page-h1">
+        <div className="photo-band page-hero-band">
+          <img src="/images/factory.webp" alt="CHANFER 东莞制造基地实景" loading="eager" />
+        </div>
+        <div className="text-zone page-hero-text">
+          <div className="wrap">
+            <span className="eyebrow">About Us</span>
+            <h1 id="page-h1">Manufacturing-backed. Industry-focused.</h1>
+            <p>We start with your industry and engineer the line around your process.</p>
+            <p className="cn">以制造为根基的行业解决方案集团</p>
+          </div>
         </div>
       </section>
 
@@ -87,6 +92,9 @@ export default function AboutPage() {
               Dongguan manufacturing since {GROUP.rootsSince}. {GROUP.patents} patents. Single-point responsibility from
               engineering to after-sales.
             </p>
+            <Link href="/credentials/" className="btn-link">
+              See our certifications and patents <span className="arrow">→</span>
+            </Link>
             <p className="cn">
               CHANFER 集团以制造为根基，整合中国制造的优质设备能力，按客户行业重新组合，提供真正适配行业工艺的交钥匙解决方案。
             </p>

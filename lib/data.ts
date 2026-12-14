@@ -71,7 +71,7 @@ export const industries: Industry[] = [
     domain: "chanferpack.com",
     url: "https://www.chanferpack.com/",
     live: true,
-    photo: "/images/process-06.webp",
+    photo: "/images/industry-personalcare.webp",
   },
   {
     title: "Cards & Board Games",
@@ -81,7 +81,7 @@ export const industries: Industry[] = [
     domain: "chanfercard.com",
     url: "https://chanfercard.com/",
     live: true,
-    photo: "/images/process-05.webp",
+    photo: "/images/industry-cards.webp",
   },
   {
     title: "Pharmaceutical",
@@ -90,7 +90,7 @@ export const industries: Industry[] = [
     keywords: "pharmaceutical packaging line · GMP filling · vial packaging",
     domain: "chanferpharma.com",
     live: false,
-    photo: "/images/process-03.webp",
+    photo: "/images/industry-pharma.webp",
   },
   {
     title: "Sauces & Pastes",
@@ -99,7 +99,7 @@ export const industries: Industry[] = [
     keywords: "sauce filling machine · paste filling line · viscous filling",
     domain: "chanfersauce.com",
     live: false,
-    photo: "/images/process-01.webp",
+    photo: "/images/industry-sauce.webp",
   },
   {
     title: "Beverages",
@@ -108,7 +108,7 @@ export const industries: Industry[] = [
     keywords: "beverage filling machine · bottled water line · carbonated filling",
     domain: "chanferbeverage.com",
     live: false,
-    photo: "/images/process-06.webp",
+    photo: "/images/industry-beverage.webp",
   },
   {
     title: "Solid Food",
@@ -117,7 +117,7 @@ export const industries: Industry[] = [
     keywords: "food packaging line · snack packaging · tray sealing",
     domain: "chanferfood.com",
     live: false,
-    photo: "/images/process-01.webp",
+    photo: "/images/industry-food.webp",
   },
 ];
 
@@ -281,4 +281,56 @@ export const whyUs = [
   { b: "One accountable partner", d: "single contract, single point of responsibility from engineering to after-sales.", cn: "单一合同与责任主体" },
   { b: "Turnkey delivery", d: "process design, FAT, installation, commissioning and training.", cn: "交钥匙工程交付" },
   { b: "Global experience", d: "1,000+ clients served across international markets.", cn: "1000+ 全球客户" },
+];
+
+// /credentials/ — verifiable credentials held by the Dongguan manufacturing entity.
+// Fields follow credentials-spec.md §6.3. Certificate numbers stay in the scan pixels
+// only; the visible caption carries the certificate name + Chinese, never a number.
+export type Certification = {
+  id: string;
+  name: string;
+  cn: string;
+  holder: string;
+  image: string;
+  caption: string;
+  alt: string;
+};
+
+export const certifications: Certification[] = [
+  {
+    id: "high-tech-enterprise",
+    name: "High-Tech Enterprise",
+    cn: "高新技术企业",
+    holder: "Dongguan Chanfer Intelligent Packing Technology Co., Ltd",
+    image: "/images/credential-hightech.webp",
+    caption: "High-Tech Enterprise · 高新技术企业",
+    alt: "High-Tech Enterprise certificate, Dongguan Chanfer Intelligent Packing Technology Co., Ltd",
+  },
+  {
+    id: "iso-9001",
+    name: "ISO 9001:2015",
+    cn: "管理体系认证",
+    holder: "Dongguan Chanfer Intelligent Packing Technology Co., Ltd",
+    image: "/images/credential-iso-cn.webp",
+    caption: "ISO 9001:2015 · 管理体系认证",
+    alt: "ISO 9001:2015 management system certificate, Dongguan Chanfer Intelligent Packing Technology Co., Ltd",
+  },
+  {
+    id: "ce",
+    name: "CE Conformity",
+    cn: "CE 符合性",
+    holder: "Dongguan Chanfer Intelligent Packing Technology Co., Ltd",
+    image: "/images/credential-ce.webp",
+    caption: "CE Conformity · CE 符合性",
+    alt: "CE conformity certificate for packing machines, Dongguan Chanfer Intelligent Packing Technology Co., Ltd",
+  },
+  {
+    id: "patents",
+    name: `${GROUP.patents} Patents`,
+    cn: "自主专利",
+    holder: "Dongguan Chanfer Intelligent Packing Technology Co., Ltd",
+    image: "/images/credential-patent.webp",
+    caption: `${GROUP.patents} Patents · 自主专利`,
+    alt: "Representative utility model patent certificate, Dongguan Chanfer Intelligent Packing Technology Co., Ltd",
+  },
 ];

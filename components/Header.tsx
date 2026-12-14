@@ -8,6 +8,7 @@ import { industries } from "@/lib/data";
 const navItems = [
   { href: "/about/", label: "About" },
   { href: "/capabilities/", label: "Capabilities" },
+  { href: "/credentials/", label: "Credentials" },
   { href: "/group/", label: "Our Group" },
   { href: "/contact/", label: "Contact" },
 ];

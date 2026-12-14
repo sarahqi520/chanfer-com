@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import EnquiryMailto from "@/components/EnquiryMailto";
 import { GROUP, entities } from "@/lib/data";
@@ -50,15 +51,20 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
       />
 
-      <section className="page-hero page-hero--photo page-hero--contact">
-        <div className="wrap">
-          <span className="eyebrow">Contact Us</span>
-          <h1>Let&apos;s talk about your line.</h1>
-          <p>
-            Tell us your product, target output and market — we&apos;ll come back with an industry-specific solution, not a
-            generic quotation.
-          </p>
-          <p className="cn">告诉我们你的产品与产能目标，我们给出行业专属方案</p>
+      <section className="page-hero page-hero--photo page-hero--contact" aria-labelledby="page-h1">
+        <div className="photo-band page-hero-band">
+          <img src="/images/factory-floor-hero.webp" alt="CHANFER 东莞车间设备阵列实景" loading="eager" />
+        </div>
+        <div className="text-zone page-hero-text">
+          <div className="wrap">
+            <span className="eyebrow">Contact Us</span>
+            <h1 id="page-h1">Let&apos;s talk about your line.</h1>
+            <p>
+              Tell us your product, target output and market — we&apos;ll come back with an industry-specific solution, not a
+              generic quotation.
+            </p>
+            <p className="cn">告诉我们你的产品与产能目标，我们给出行业专属方案</p>
+          </div>
         </div>
       </section>
 

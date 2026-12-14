@@ -20,6 +20,7 @@ export default function Footer() {
             <Link href="/about/">About CHANFER</Link>
             <Link href="/group/">Our Companies</Link>
             <Link href="/capabilities/">Capabilities</Link>
+            <Link href="/credentials/">Credentials</Link>
             <Link href="/contact/">Contact</Link>
           </div>
           <div className="footer-col">

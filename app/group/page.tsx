@@ -48,12 +48,17 @@ export default function GroupPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(groupSchema) }}
       />
 
-      <section className="page-hero page-hero--photo page-hero--array">
-        <div className="wrap">
-          <span className="eyebrow">Our Group</span>
-          <h1>One group. Two companies. Six industries.</h1>
-          <p>One brand across manufacturing, sales and six industry verticals.</p>
-          <p className="cn">一个集团，两个实体，覆盖 6 个行业</p>
+      <section className="page-hero page-hero--photo page-hero--array" aria-labelledby="page-h1">
+        <div className="photo-band page-hero-band">
+          <img src="/images/factory-floor-array.webp" alt="CHANFER 车间设备阵列实景" loading="eager" />
+        </div>
+        <div className="text-zone page-hero-text">
+          <div className="wrap">
+            <span className="eyebrow">Our Group</span>
+            <h1 id="page-h1">One group. Two companies. Six industries.</h1>
+            <p>One brand across manufacturing, sales and six industry verticals.</p>
+            <p className="cn">一个集团，两个实体，覆盖 6 个行业</p>
+          </div>
         </div>
       </section>
 

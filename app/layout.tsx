@@ -37,11 +37,21 @@ export const metadata: Metadata = {
     siteName: "CHANFER Group",
     locale: "en_US",
     url: "/",
+    // 1200×630 分享图，metadataBase 自动补全为绝对 URL；各子页浅合并继承此默认值
+    images: [
+      {
+        url: "/images/og-share.webp",
+        width: 1200,
+        height: 630,
+        alt: "CHANFER Group — manufacturing floor and industry-specific packaging solutions",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "CHANFER Group — Industry-Specific Packaging Solutions",
     description: GROUP.claim,
+    images: ["/images/og-share.webp"],
   },
   alternates: { canonical: "/" },
 };

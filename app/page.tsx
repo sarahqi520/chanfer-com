@@ -19,68 +19,70 @@ export default function HomePage() {
 
   return (
     <>
-      {/* ① HERO — full-bleed Dongguan workshop, SCRIM-HERO-HD */}
-      <section className="hero hero--photo">
-        <div className="wrap inner">
-          <div className="hero-copy">
+      {/* ① HERO — v2 方案 B: 裸图横幅 + 实底文字区 + 深色数据带（图字分离，图上零文字） */}
+      <section className="hero hero--photo" aria-labelledby="hero-h1">
+        <div className="photo-band hero-band">
+          <img
+            src="/images/factory-floor-hero.webp"
+            alt="CHANFER 东莞车间设备阵列实景"
+            loading="eager"
+            fetchPriority="high"
+          />
+        </div>
+
+        <div className="text-zone hero-text">
+          <div className="wrap">
             <span className="eyebrow">CHANFER Group · Industry-Specific Packaging Solutions</span>
-            <h1 className="hero-title">
+            <h1 className="hero-h1" id="hero-h1">
               We don&apos;t just sell machines.{" "}
-              <span className="hero-title__accent">We understand your industry.</span>
+              <span className="h1-line2">We understand your industry.</span>
             </h1>
-            <p className="cn">{GROUP.claimCn}</p>
+            <hr className="rule-green" />
             <p className="lead">
               We build packaging lines around how your industry produces — from our own base in Dongguan since {GROUP.rootsSince}.
             </p>
-            <div className="hero-actions">
+            <p className="cn">{GROUP.claimCn}</p>
+            <div className="cta-row">
               <Link href="/contact/" className="btn btn-primary">
-                Talk to an Engineer <span className="arrow">→</span>
+                Talk to an Engineer <span className="arrow" aria-hidden="true">→</span>
               </Link>
               <Link href="/capabilities/" className="btn btn-ghost">
-                Explore Our Capabilities <span className="arrow">→</span>
+                Explore Our Capabilities <span className="arrow" aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
         </div>
 
-        <span className="hero-fig">Fig. 01 — Dongguan workshop · CHANFER Group</span>
-
-        <div className="wrap">
-          <div className="hero-stats">
-            <div className="hero-stat">
-              <div className="v">{GROUP.rootsSince}</div>
-              <div className="l">Manufacturing roots</div>
-              <div className="lc">制造根基</div>
-            </div>
-            <div className="hero-stat">
-              <div className="v"><em>{GROUP.patents}</em></div>
-              <div className="l">Patents</div>
-              <div className="lc">自主专利</div>
-            </div>
-            <div className="hero-stat">
-              <div className="v">{GROUP.clients}</div>
-              <div className="l">Clients worldwide</div>
-              <div className="lc">全球客户</div>
-            </div>
-            <div className="hero-stat">
-              <div className="v">{industries.length}</div>
-              <div className="l">Industry verticals</div>
-              <div className="lc">覆盖应用领域</div>
-            </div>
-          </div>
+        <div className="data-band" aria-label="Key figures">
+          <div className="data-cell"><span className="data-num">01</span><span className="data-value">{GROUP.rootsSince}</span><span className="data-label">Manufacturing roots</span></div>
+          <div className="data-cell"><span className="data-num">02</span><span className="data-value">{GROUP.patents}</span><span className="data-label">Patents</span></div>
+          <div className="data-cell"><span className="data-num">03</span><span className="data-value">{GROUP.clients}</span><span className="data-label">Clients worldwide</span></div>
+          <div className="data-cell"><span className="data-num">04</span><span className="data-value">{industries.length}</span><span className="data-label">Industry verticals</span></div>
         </div>
       </section>
 
-      {/* ② STATEMENT — the only full statement on the site */}
-      <section className="statement statement--photo">
-        <div className="wrap">
-          <h2>One group, one brand, one contract, one accountable partner.</h2>
-          <p className="statement__body">
-            Dongguan builds. Guangzhou sells and integrates.
-            <br />
-            Two legally distinct companies. One responsible party.
-          </p>
-          <p className="cn">一个集团、一个品牌、一个合同主体、一个责任方</p>
+      {/* ② STATEMENT — v2 方案 B: 裸图横幅 + 实底文字区（顺序按样机 hr→h2→cn→hr→body） */}
+      <section className="statement statement--photo" aria-labelledby="statement-h2">
+        <div className="photo-band statement-band">
+          <img
+            src="/images/factory-floor-array.webp"
+            alt="CHANFER 车间绿白设备阵列实景"
+            loading="lazy"
+          />
+        </div>
+        <div className="text-zone statement-text">
+          <div className="wrap">
+            <hr className="rule-green" />
+            <h2 className="statement-h2" id="statement-h2">
+              One group, one brand, one contract,{" "}
+              <span className="statement-tail">one accountable partner.</span>
+            </h2>
+            <p className="cn">一个集团、一个品牌、一个合同主体、一个责任方</p>
+            <hr className="statement-divider" />
+            <p className="statement-body">
+              Dongguan builds. Guangzhou sells and integrates. Two legally distinct companies. One responsible party.
+            </p>
+          </div>
         </div>
       </section>
 

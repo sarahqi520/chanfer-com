@@ -6,3 +6,6 @@ _next_preview_*.png
 .preview_*.png
 .DS_Store
 .env*.local
+
+# ISO English cert has wrong legal name (Changfa) - must never ship
+public/images/credential-iso-en.webp

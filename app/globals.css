@@ -6,13 +6,16 @@
    ========================================================================== */
 
 :root {
-  /* navy ramp */
-  --navy-950: #04101b;
-  --navy-900: #081a29;
+  /* navy ramp — v1.4: deep end lifted from near-black to blue-grey */
+  --navy-950: #102A3A;
+  --navy-900: #16344A;
   --navy-850: #0b2233;
-  --navy-800: #0e2b40;
+  --navy-800: #193549;
   --navy-700: #153f58;
   --navy-600: #1d5573;
+  /* mid ramp (v1.4) — transition bridge. slate-300 is decorative only: never carries text */
+  --slate-600: #37566B;
+  --slate-300: #9FB6C5;
 
   /* green ramp */
   --green-50: #e9faf4;
@@ -31,11 +34,11 @@
   --ink-soft: #33465b;
   --muted: #566b80;
   --muted-2: #8ca0b3;
-  --line: #e4ecf3;
-  --line-soft: #eef3f7;
-  --bg: #f5f8fa;
-  --surface: #ffffff;
-  --surface-soft: #f9fbfd;
+  --line: #D7E2EA;
+  --line-soft: #E1EAF0;
+  --bg: #EAF0F4;
+  --surface: #F4F8FA;
+  --surface-soft: #EFF4F7;
   --on-dark: #bcd0de;
   --on-dark-soft: #a9c0d1;
   --on-dark-meta: #8ba3b7;
@@ -607,19 +610,7 @@ section { padding: clamp(80px, 10vw, 132px) 0; }
    decorative <img> use alt=""; focus-visible and reduced-motion retained.
    ========================================================================== */
 
-/* --- Hero: single-column type over a full-bleed production line --- */
-.hero--photo::before { opacity: 0.22; }
-.hero--photo::after { opacity: 0.5; }
-.hero-fig {
-  position: absolute; right: var(--gutter); bottom: clamp(164px, 20vh, 218px); z-index: 2;
-  font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
-  color: rgba(198, 216, 230, 0.62); padding-left: 14px;
-  border-left: 1px solid rgba(30, 214, 160, 0.55);
-}
-.hero--photo .hero-stats { border-top-color: rgba(255, 255, 255, 0.18); }
-.hero--photo .hero-stat .v,
-.hero--photo .hero-stat .l,
-.hero--photo .hero-stat .lc { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55); }
+/* --- Hero v2: 旧 v4 全出血图上文字样式已移除（见文末 v2 落地块） --- */
 
 /* --- Manufacturing proof: real photography --- */
 .proof-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: var(--s5); margin-bottom: var(--s12); }
@@ -641,7 +632,7 @@ section { padding: clamp(80px, 10vw, 132px) 0; }
 .ind-visual .iv-glyph svg { width: 24px; height: 24px; }
 
 /* --- Dark sections: production-line texture --- */
-.section-dark.with-line-photo::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: url("/images/line-overview.webp") center right / cover no-repeat; opacity: 0.15; mix-blend-mode: screen; }
+.section-dark.with-line-photo::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: url("/images/line-overview.webp") center right / cover no-repeat; opacity: 0.26; mix-blend-mode: screen; }
 .section-dark.with-line-photo .wrap { z-index: 1; }
 
 /* --- Why-us visual --- */
@@ -658,19 +649,10 @@ section { padding: clamp(80px, 10vw, 132px) 0; }
 .wide-figure .wf-num { font-size: 2rem; font-weight: 800; color: var(--green-400); letter-spacing: -0.04em; line-height: 1; }
 .wide-figure figcaption em { font-style: normal; color: #b9cbd8; font-size: var(--fs-xs); margin-left: auto; }
 
-/* --- Inner page heroes (image swapped via --ph-img) --- */
-.page-hero--photo { background: linear-gradient(90deg, rgba(4,16,27,.96) 0%, rgba(4,16,27,.86) 45%, rgba(4,16,27,.48) 100%), var(--ph-img, url("/images/line-overview.webp")) center right / cover no-repeat, linear-gradient(122deg, var(--navy-950), var(--navy-800)); }
-.page-hero--factory { --ph-img: url("/images/factory.webp"); }
-.page-hero--straight { --ph-img: url("/images/line-straight.webp"); }
-.page-hero--detail { --ph-img: url("/images/line-detail.webp"); }
-.page-hero--machine { --ph-img: url("/images/machine-bagger.webp"); }
-.page-hero--overview { --ph-img: url("/images/line-overview.webp"); }
-.page-hero--photo::before { opacity: 0.18; }
+/* --- Inner page heroes v2: 旧 v4 遮罩已移除；横幅见文末 .page-hero-band --- */
 
 /* --- Responsive --- */
 @media (max-width: 960px) {
-  .hero--photo { background: linear-gradient(180deg, rgba(4,16,27,.94) 0%, rgba(4,16,27,.84) 60%, rgba(4,16,27,.74) 100%), url("/images/hero-line.webp") 70% center / cover no-repeat, linear-gradient(118deg, var(--navy-950), var(--navy-900)); }
-  .hero-fig { display: none; }
   .proof-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
@@ -680,7 +662,6 @@ section { padding: clamp(80px, 10vw, 132px) 0; }
   .wide-figure figcaption { left: var(--s6); right: var(--s6); bottom: var(--s5); }
   .wide-figure .wf-num { font-size: 1.5rem; }
   .ind-visual { height: 156px; }
-  .page-hero--photo { background: linear-gradient(180deg, rgba(4,16,27,.95), rgba(4,16,27,.82)), var(--ph-img, url("/images/line-overview.webp")) center / cover no-repeat, linear-gradient(122deg, var(--navy-950), var(--navy-800)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -720,57 +701,12 @@ section { padding: clamp(80px, 10vw, 132px) 0; }
 .btn-primary:active { background: var(--green-600); }
 .btn-ghost:active { background: rgba(30, 214, 160, 0.16); }
 
-/* --- HERO: SCRIM-HERO-HD (frozen stops) --- */
-.hero--photo {
-  background: url("/images/factory-floor-hero.webp") center center / cover no-repeat,
-    linear-gradient(118deg, var(--navy-950), var(--navy-900));
-  min-height: clamp(680px, 92vh, 960px);
-  padding: var(--s24) 0 0;
-}
-.hero--photo::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 1;
-  background: linear-gradient(90deg,
-    rgba(4, 16, 27, .92) 0%,
-    rgba(4, 16, 27, .78) 40%,
-    rgba(4, 16, 27, .66) 74%,   /* green H1 second line protection — do not delete */
-    rgba(4, 16, 27, .30) 100%);
-}
+/* --- HERO v2 方案 B: 图字分离。裸图横幅由 .hero-band 承担，section 只做容器 --- */
+.hero--photo { background: none; min-height: 0; padding: 0; }
 .hero--photo::after { content: none; }
-.hero--photo .hero-copy { max-width: 900px; }
-.hero-title {
-  font-size: var(--fs-display); line-height: 1.06; letter-spacing: -0.045em;
-  font-weight: 800; color: #fff; margin-bottom: var(--s5);
-}
-.hero-title__accent { display: block; color: var(--green-400); }
-.hero--photo .cn { font-size: var(--fs-cn); color: var(--green-300); font-weight: 500; letter-spacing: 0.02em; margin-bottom: var(--s5); }
-.hero--photo .lead { font-size: var(--fs-lead); color: var(--on-dark); max-width: 560px; line-height: 1.7; font-weight: 400; margin-bottom: var(--s8); }
-.hero-fig { color: var(--on-dark-meta); }
-.hero-stats { padding-top: var(--s8); }
-.hero--photo .hero-stat .v { font-size: var(--fs-stat); }
-.hero--photo .hero-stat .l { color: var(--on-dark); font-size: 12px; font-weight: 700; }
-.hero--photo .hero-stat .lc { color: var(--on-dark); font-size: 12px; }
 
-/* --- STATEMENT: SCRIM-CENTER --- */
-.statement--photo {
-  position: relative; overflow: hidden; color: #fff; text-align: center;
-  min-height: max(620px, min(78vh, 860px)); display: flex; align-items: center;
-  padding: clamp(112px, 12vw, 168px) 0;
-  background: url("/images/factory-floor-array.webp") center center / cover no-repeat,
-    var(--navy-950);
-}
-.statement--photo::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background:
-    linear-gradient(rgba(4, 16, 27, .46), rgba(4, 16, 27, .46)),
-    radial-gradient(ellipse 62% 70% at 50% 48%, rgba(4, 16, 27, .88) 0%, rgba(4, 16, 27, .68) 54%, rgba(4, 16, 27, .32) 100%);
-}
-.statement--photo .wrap { position: relative; z-index: 1; }
-.statement--photo h2 {
-  font-size: var(--fs-statement); line-height: 1.08; letter-spacing: -0.048em;
-  font-weight: 800; color: #fff; max-width: 1120px; margin: 0 auto;
-}
-.statement--photo .statement__body { margin-top: var(--s8); color: var(--on-dark); font-size: var(--fs-lead); line-height: 1.7; }
-.statement--photo .cn { margin-top: var(--s5); color: var(--green-300); font-size: var(--fs-cn); letter-spacing: 0.02em; }
+/* --- STATEMENT v2 方案 B: 图字分离。裸图横幅 + 实底文字，无遮罩 --- */
+.statement--photo { background: none; min-height: 0; padding: 0; text-align: left; display: block; }
 
 /* --- shared section rhythm --- */
 section { padding: 128px 0; }
@@ -779,13 +715,23 @@ section { padding: 128px 0; }
 .sec-head p { font-size: var(--fs-base); max-width: 700px; color: var(--muted); }
 .section-dark { padding: clamp(112px, 12vw, 168px) 0; }
 .cta-band { padding: clamp(112px, 12vw, 160px) 0; }
-.cta-band--trust { background: radial-gradient(700px 340px at 50% 0%, rgba(30, 214, 160, .22), transparent 70%), var(--navy-950); }
+.cta-band--trust { background: radial-gradient(700px 340px at 50% 0%, rgba(30, 214, 160, .22), transparent 70%), linear-gradient(160deg, var(--navy-950) 0%, var(--navy-800) 54%, var(--navy-950) 100%); }
 .cta-band h2 { font-size: var(--fs-statement); }
 .cta-band p { color: var(--on-dark); max-width: 700px; margin: 0 auto var(--s8); }
 
-/* --- SCRIM-CAPTION for proof / wide figures --- */
+/* --- SCRIM-CAPTION v1.4: full-image thin tint + local caption plate --- */
 .proof::after, .wide-figure::after {
-  background: linear-gradient(180deg, rgba(4, 16, 27, 0) 42%, rgba(4, 16, 27, .55) 78%, rgba(4, 16, 27, .90) 100%);
+  background: linear-gradient(180deg,
+    rgba(16, 42, 58, .10) 0%,
+    rgba(16, 42, 58, .04) 58%,
+    rgba(16, 42, 58, .16) 82%,
+    rgba(16, 42, 58, .30) 100%);
+}
+/* caption sits above the tint (z-index:1 from L630/L657 retained) */
+.proof figcaption, .wide-figure figcaption {
+  background: linear-gradient(90deg, rgba(4, 16, 27, .86) 0%, rgba(4, 16, 27, .78) 100%);
+  padding: 12px 16px; border-radius: 8px;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 }
 .wide-figure img { object-position: 62% center; }
 .proof figcaption em, .wide-figure figcaption em { color: var(--on-dark); }
@@ -796,7 +742,7 @@ section { padding: 128px 0; }
 .section-dark.with-detail-photo::after {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background: url("/images/factory-floor-detail.webp") center center / cover no-repeat;
-  opacity: .14; mix-blend-mode: screen;
+  opacity: .28; mix-blend-mode: screen;
 }
 .section-dark.with-detail-photo .wrap { z-index: 1; }
 .tl-step h4 { font-size: 20px; }
@@ -834,27 +780,17 @@ section { padding: 128px 0; }
 .badge-trust b { display: block; color: #fff; font-size: 20px; line-height: 1.3; margin-top: var(--s2); }
 .badge-trust .desc { display: block; color: var(--on-dark-soft); font-size: 14px; line-height: 1.6; margin-top: 6px; }
 
-/* --- inner page headers: SCRIM-HERO-HD-TIGHT --- */
-.page-hero--photo {
-  min-height: clamp(440px, 56vh, 620px); display: flex; align-items: center;
-  padding: clamp(88px, 10vw, 140px) 0;
-  background: var(--ph-img, url("/images/factory-floor-hero.webp")) var(--ph-pos, center center) / cover no-repeat, var(--navy-950);
-}
-.page-hero--photo::before {
-  content: ""; position: absolute; inset: 0; opacity: 1; pointer-events: none;
-  background: linear-gradient(90deg, rgba(4, 16, 27, .92) 0%, rgba(4, 16, 27, .78) 40%, rgba(4, 16, 27, .30) 100%);
-}
+/* --- inner page headers v2: 图字分离。横幅由 .page-hero-band 承担 --- */
+.page-hero--photo { background: none; min-height: 0; padding: 0; display: block; align-items: initial; }
 .page-hero--photo::after { content: none; }
-.page-hero--factory { --ph-img: url("/images/factory.webp"); --ph-pos: center center; }
-.page-hero--detail { --ph-img: url("/images/factory-floor-detail.webp"); --ph-pos: center center; }
-.page-hero--array { --ph-img: url("/images/factory-floor-array.webp"); --ph-pos: 30% center; }
-.page-hero--contact { --ph-img: url("/images/factory-floor-hero.webp"); --ph-pos: 78% center; }
-.page-hero--straight { --ph-img: url("/images/line-straight.webp"); --ph-pos: center center; }
-.page-hero--machine { --ph-img: url("/images/machine-bagger.webp"); --ph-pos: center center; }
-.page-hero--overview { --ph-img: url("/images/line-overview.webp"); --ph-pos: center center; }
-.page-hero h1 { font-size: var(--fs-h1); max-width: 900px; line-height: 1.10; }
-.page-hero p { font-size: var(--fs-lead); color: var(--on-dark); max-width: 480px; }
-.page-hero .cn { font-size: var(--fs-cn); }
+/* --ph-pos 现由 .page-hero-band img 的 object-position 援引，保留变量定义 */
+.page-hero--factory { --ph-pos: center center; }
+.page-hero--detail { --ph-pos: center center; }
+.page-hero--array { --ph-pos: 30% center; }
+.page-hero--contact { --ph-pos: 78% center; }
+.page-hero--straight { --ph-pos: center center; }
+.page-hero--machine { --ph-pos: center center; }
+.page-hero--overview { --ph-pos: center center; }
 .page-hero.not-found { min-height: 520px; }
 
 /* --- entity cards on light background only --- */
@@ -907,18 +843,8 @@ section { padding: 128px 0; }
 
 @media (max-width: 960px) {
   section { padding: 96px 0; }
-  .section-dark, .cta-band, .statement--photo { padding: 96px 0; }
+  .section-dark, .cta-band { padding: 96px 0; }
   .sec-head { margin-bottom: var(--s12); }
-  .hero--photo {
-    min-height: 0; padding: 96px 0 72px;
-    background-image: url("/images/factory-floor-hero.webp"); background-position: center center;
-  }
-  .hero--photo::before, .page-hero--photo::before {
-    background: linear-gradient(180deg, rgba(4, 16, 27, .92) 0%, rgba(4, 16, 27, .86) 62%, rgba(4, 16, 27, .78) 100%);
-  }
-  .hero-title { font-size: clamp(40px, 6.2vw, 52px); }
-  .page-hero--photo { min-height: 0; background-position: center center; }
-  .statement--photo { min-height: 0; }
   .trust-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ind-grid--featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .enquiry-form { grid-template-columns: 1fr; }
@@ -930,18 +856,10 @@ section { padding: 128px 0; }
   :root { --gutter: 20px; }
   .site-header .wrap { height: 64px; }
   .nav { top: 64px; }
-  section, .section-dark, .cta-band, .statement--photo { padding: 72px 0; }
+  section, .section-dark, .cta-band { padding: 72px 0; }
   .sec-head { margin-bottom: var(--s8); }
-  .hero--photo { padding: 72px 0 48px; background-position: 62% center; }
-  .page-hero--photo { background-position: 62% center; }
   .section-dark::before, .ind-visual::before { display: none; }
-  .hero-title { font-size: clamp(32px, 9vw, 42px); }
-  .hero-actions { flex-direction: column; }
-  .hero-actions .btn { width: 100%; min-height: 52px; }
-  .hero-fig { display: none; }
-  .hero-stats { column-gap: var(--s4); }
-  .statement--photo h2, .cta-band h2 { font-size: clamp(30px, 8vw, 40px); }
-  .page-hero h1 { font-size: clamp(32px, 8.4vw, 42px); }
+  .cta-band h2 { font-size: clamp(30px, 8vw, 40px); }
   .ind-grid--featured, .trust-row, .cap-detail-grid, .cap-grid, .steps { grid-template-columns: 1fr; }
   .planned-list { gap: var(--s2) var(--s5); }
   .cap-rail--labels .cap-label { flex: 1 1 44%; justify-content: center; padding: 10px 8px; }
@@ -953,26 +871,281 @@ section { padding: 128px 0; }
 }
 
 /* ==========================================================================
-   G3 a11y fix — hero/page-hero scrim mask leak (deploy-seo-engineer)
-   --------------------------------------------------------------------------
-   The v3 decorative-grid rules `.hero::before` (L211) and
-   `.page-hero::before` (L483) set a radial `mask-image` for the blueprint
-   crosshatch. The v5 frozen scrims `.hero--photo::before` (L732,
-   SCRIM-HERO-HD) and `.page-hero--photo::before` (L845,
-   SCRIM-HERO-HD-TIGHT) override `background`/`opacity` but never clear that
-   inherited mask, so the dark gradient is faded out on the LEFT — exactly
-   where H1 / lead / CN text sits over bright stainless-steel / white-floor
-   photos. Measured (1440px, WCAG vs text colour):
-     lead  1.03–2.68:1 (FAIL, need >=4.5)  CN 1.10–2.36:1 (FAIL)
-   Clearing only `mask-image` restores the frozen scrim to its designed
-   full-coverage strength (NO rgba stop is changed / lowered):
-     lead  5.93–8.41:1 (PASS)              CN 6.16–8.97:1 (PASS)
-   Do NOT re-add a mask on these two pseudo-elements. No copy, layout or
-   other scrim value is modified. Applies at all widths (also fixes the
-   <=960px vertical SCRIM-MOBILE variant).
+   v2 — 明暗过渡带 (bridge). design-spec-v2 §4 逐条裁决后：
+   照片相邻边界（Hero/Statement/page-hero 与文字区）已图字分离，不再插桥；
+   仅「纯深 ↔ 纯浅」边界保留短桥，从 96/72/48 收窄为 72/48/32px。
+   Hooks ONLY on the LIGHT section; dark pseudo-elements are occupied.
    ========================================================================== */
-.hero--photo::before,
-.page-hero--photo::before {
-  -webkit-mask-image: none;
-  mask-image: none;
+/* 深 → 浅：浅色区块顶部（仅 .section-dark 之后的纯浅边界） */
+.section-dark + section {
+  background-color: var(--bg);
+  background-image: linear-gradient(180deg,
+    var(--navy-950) 0%, var(--slate-600) 48%, rgba(234, 240, 244, 0) 100%);
+  background-size: 100% 72px;
+  background-repeat: no-repeat;
+  background-position: top center;
+}
+/* 浅 → 深：浅色区块底部（CTA 用 .cta-band 通配） */
+section:has(+ .section-dark),
+section:has(+ .cta-band) {
+  background-image: linear-gradient(0deg,
+    var(--navy-950) 0%, var(--slate-600) 48%, rgba(234, 240, 244, 0) 100%);
+  background-size: 100% 72px;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+}
+/* 平板 640–959px */
+@media (max-width: 959px) {
+  .section-dark + section,
+  section:has(+ .section-dark),
+  section:has(+ .cta-band) { background-size: 100% 48px; }
+}
+/* 移动 <640px */
+@media (max-width: 639px) {
+  .section-dark + section,
+  section:has(+ .section-dark),
+  section:has(+ .cta-band) { background-size: 100% 32px; }
+}
+
+/* ==========================================================================
+   /credentials/ trust page — page-level styles only. All tokens / scrim /
+   bridge from v1.4 reused unchanged. No new global tokens.
+   ========================================================================== */
+/* Page hero: image + crop position only (array @70% to differ from /group/ @30%) */
+.page-hero--credentials { --ph-img: url("/images/factory-floor-array.webp"); --ph-pos: 70% center; }
+
+/* --- Framed evidence wall (design §4): 12-col grid --- */
+.cert-wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s8); align-items: start; margin-top: var(--s10); }
+.cert-card { margin: 0; grid-column: span 3; background: #F4F8FA; border: 1px solid #D7E2EA; border-radius: var(--r-md); padding: 12px; box-shadow: var(--sh-sm); }
+.cert-card--feature { grid-column: span 7; padding: 16px; }
+.cert-statement { grid-column: span 5; align-self: center; }
+.cert-statement__num { display: block; font-size: var(--fs-stat); font-weight: 800; color: #0A7157; line-height: 1; letter-spacing: -0.04em; }
+.cert-statement p.lead { font-size: var(--fs-lead); font-weight: 400; color: var(--ink-soft); letter-spacing: 0; line-height: 1.7; margin-top: var(--s4); max-width: 360px; }
+
+/* Row B — number of columns driven by --cert-cols (3 or 4, set per render) */
+.cert-wall .cert-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--cert-cols, 4), minmax(0, 1fr)); gap: var(--s6); }
+.cert-wall .cert-row .cert-card { grid-column: auto; }
+
+/* ④ Equipment split — plain framed photo, no text overlaid on the image */
+.split-photo { position: relative; margin: 0; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--sh-md); background: var(--navy-900); }
+.split-photo img { display: block; width: 100%; height: clamp(280px, 30vw, 420px); object-fit: cover; object-position: 62% center; }
+
+/* Frame = the only interactive element: whole image is the zoom button */
+.cert-card__frame { display: grid; place-items: center; width: 100%; min-height: 44px; padding: 0; margin: 0; border: 0; background: #FFFFFF; cursor: zoom-in; }
+.cert-card__frame img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; transition: filter var(--t-fast); }
+.cert-card--feature .cert-card__frame { height: 420px; }
+.cert-wall .cert-row .cert-card__frame { aspect-ratio: 0.71; }
+@media (hover: hover) { .cert-card__frame:hover img { filter: brightness(1.02); } }
+
+/* Caption — recomputed for light ground (design §4.4): 13px green-800 index */
+.cert-card__cap { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid #E1EAF0; }
+.cert-idx { font-size: 13px; font-weight: 800; color: #0A7157; line-height: 1.6; flex: none; }
+.cert-card__cap .cert-name { font-size: 13px; font-weight: 600; color: #0F2334; letter-spacing: 0.01em; line-height: 1.6; }
+
+/* Light-ground focus ring — global #1ED6A0 is 1.76:1 on #F4F8FA (FAIL) */
+.cert-card__frame:focus-visible,
+.cert-wall a:focus-visible,
+.cert-wall button:focus-visible { outline: 2px solid #0A7157; outline-offset: 3px; }
+
+/* --- Native <dialog> lightbox (design §4.5) --- */
+/* margin:auto 恢复原生 dialog 居中——全局 `*{margin:0}` reset 会清掉它导致 dialog 钉在左上角 */
+.cert-lightbox { margin: auto; border: 0; padding: 0; max-width: min(92vw, 1200px); max-height: 92vh; background: transparent; color: #fff; overflow: auto; }
+.cert-lightbox::backdrop { background: rgba(4, 16, 27, .88); }
+.cert-lightbox__inner { background: #FFFFFF; border-radius: var(--r-md); padding: 12px; }
+.cert-lightbox__inner img { display: block; max-width: 100%; max-height: 72vh; width: auto; height: auto; object-fit: contain; margin: 0 auto; }
+.cert-lightbox__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 4px 2px; }
+/* design §4.5：16px/700 白色英文标题 + 13px #BCD0DE 中文副标题，两行显示 */
+.cert-lightbox__bar strong { display: block; font-size: 16px; font-weight: 700; color: #FFFFFF; }
+.cert-lightbox__bar span { display: block; font-size: 13px; color: #BCD0DE; margin-top: 4px; }
+.cert-lightbox__close { width: 44px; height: 44px; min-width: 44px; flex: none; border: 1px solid rgba(255, 255, 255, .32); border-radius: 50%; background: rgba(4, 16, 27, .55); color: #FFFFFF; font-size: 20px; line-height: 1; cursor: pointer; }
+.cert-lightbox__close:focus-visible { outline: 2px solid #1ED6A0; outline-offset: 3px; }
+
+/* Tablet 640–959px */
+@media (max-width: 959px) {
+  .cert-wall { grid-template-columns: 1fr; }
+  .cert-card--feature, .cert-statement, .cert-wall .cert-row { grid-column: 1 / -1; }
+  .cert-statement { margin-top: 32px; }
+  /* Row B 三张竖版单列：2 列会让第 3 张单独留白、视觉不齐（design §3.3 同精神） */
+  .cert-wall .cert-row { grid-template-columns: 1fr; }
+  .cert-wall .cert-row .cert-card__frame { aspect-ratio: auto; height: 360px; }
+}
+/* Mobile <640px */
+@media (max-width: 639px) {
+  .cert-card--feature { padding: 12px; }
+  .cert-card--feature .cert-card__frame { height: 230px; }
+  /* Row B 三张竖版单列（design §3.3）：2 列会留一个空格且视觉不齐 */
+  .cert-wall .cert-row { grid-template-columns: 1fr; gap: 16px; }
+  /* 竖版不设 aspect-ratio，用固定高度 + 图片自适应宽度吸收比例差（design §4） */
+  .cert-wall .cert-row .cert-card__frame { aspect-ratio: auto; height: 234px; }
+}
+/* Reduced motion — static evidence must not animate */
+@media (prefers-reduced-motion: reduce) {
+  .cert-card__frame img { transition: 0.01ms; }
+  .cert-lightbox, .cert-lightbox * { animation: none !important; transition: 0.01ms !important; }
+}
+
+/* ==========================================================================
+   v2.0 — 方案 B「图做横幅条带」全站落地块 (design-spec-v2.md)
+   --------------------------------------------------------------------------
+   范式：图归图、字归字。照片横幅上零文字 / 零遮罩 / 零渐变 / 零 blur /
+   零 mask / 零 inset shadow。所有文字落在横幅下方的干净实底。
+   本块位于文件末尾，覆盖上文所有遗留的 v4/v5/v1.4 图上文字规则。
+   ========================================================================== */
+
+/* ---------- 裸图横幅（通用）---------- */
+.photo-band {
+  position: relative; width: 100%; overflow: hidden;
+  border-bottom: 1px solid rgba(16, 42, 58, .16); /* 画在图片框外，不在图上叠层 */
+}
+.photo-band img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- HERO ---------- */
+.hero-band { height: 400px; }
+.hero-band img { object-position: 50% 60%; }
+.hero-text { background: var(--bg); padding: 72px 0 88px; }
+.hero-text .wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+.hero-text .eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 12px; line-height: 1.4; font-weight: 700;
+  letter-spacing: .20em; text-transform: uppercase; color: var(--slate-600);
+  background: none; border: 0; border-radius: 0; padding: 0; margin-bottom: 0; /* 去掉旧 pill 样式 */
+}
+.hero-text .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--green-500); flex: none; border-radius: 0; box-shadow: none; }
+/* 特异性需高于旧 `.hero h1{color:#fff}`(0,1,1)，否则第一行白字压浅底 */
+.hero-text .hero-h1 {
+  font-size: 64px; line-height: 1.08; font-weight: 800;
+  letter-spacing: -.040em; max-width: 1120px; margin: 28px 0 0; color: var(--ink);
+}
+.hero-h1 .h1-line2 { display: block; color: var(--green-800); } /* 老板拍板 #0A7157，5.20:1 */
+.hero-text .rule-green { width: 64px; height: 3px; background: var(--green-500); border: 0; margin: 28px 0; display: block; }
+.hero-text .lead { font-size: 20px; line-height: 1.70; font-weight: 400; color: var(--muted); max-width: 640px; margin: 0; }
+.hero-text .cn { font-size: 14px; line-height: 1.75; font-weight: 500; letter-spacing: .02em; color: var(--slate-600); max-width: 640px; margin: 12px 0 0; }
+.hero-text .cta-row { display: flex; gap: 16px; margin-top: 40px; }
+.hero-text .btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 52px; padding: 0 28px; border-radius: 8px;
+  font-size: 14px; font-weight: 700; letter-spacing: .01em;
+}
+.hero-text .btn-primary { background: var(--green-500); color: var(--navy-950); } /* 7.91:1 */
+.hero-text .btn-primary:hover { background: var(--green-400); }
+.hero-text .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--slate-600); }
+.hero-text .btn-ghost:hover { background: var(--navy-950); color: #fff; border-color: var(--navy-950); }
+.hero-text :focus-visible { outline: 2px solid var(--navy-950); outline-offset: 3px; }
+
+/* ---------- 深色数据带（Hero 底部结构缝）---------- */
+.data-band {
+  background: var(--navy-950); border-top: 3px solid var(--green-500);
+  min-height: 128px; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center;
+}
+.data-cell {
+  position: relative; text-align: center; padding: 26px 16px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.data-cell + .data-cell::before {
+  content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 1px; height: 48px; background: rgba(234, 240, 244, .16);
+}
+.data-num { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--green-400); }
+.data-value { font-size: 40px; line-height: 1.0; font-weight: 800; letter-spacing: -.05em; color: #fff; font-variant-numeric: tabular-nums; }
+.data-label { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark); }
+.data-band :focus-visible { outline-color: var(--green-400); }
+
+/* ---------- STATEMENT ---------- */
+.statement-band { height: 336px; }
+.statement-band img { object-position: 50% 48%; }
+.statement-text { background: var(--surface); padding: 88px 0 96px; }
+.statement-text .wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+.statement-text .rule-green { width: 64px; height: 3px; background: var(--green-500); border: 0; margin: 0; display: block; }
+.statement-h2 {
+  font-size: 48px; line-height: 1.16; font-weight: 800;
+  letter-spacing: -.040em; color: var(--ink); max-width: 1080px; margin: 28px 0 0;
+}
+.statement-h2 .statement-tail { display: block; } /* textContent 保留逗号后的空格 */
+.statement-text .cn { font-size: 16px; line-height: 1.80; font-weight: 500; color: var(--slate-600); margin: 24px 0 0; }
+.statement-divider { width: 760px; max-width: 100%; height: 1px; background: rgba(55, 86, 107, .20); margin: 32px 0 24px; border: 0; }
+.statement-body { font-size: 18px; line-height: 1.70; font-weight: 400; color: var(--muted); max-width: 760px; margin: 0; }
+
+/* ---------- 内页 page-hero ---------- */
+.page-hero-band { height: 320px; }
+.page-hero-band img { object-position: var(--ph-pos, center center); }
+.page-hero-text { background: var(--bg); padding: 64px 0 72px; }
+.page-hero-text .wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+/* 404 未纳入图字分离改造，但共享 .page-hero--photo 会清掉它的背景；
+   单独恢复深色实底以承载既有白字，避免白字压浅底回归。 */
+.not-found.page-hero--photo { background: var(--navy-950); min-height: 520px; display: flex; align-items: center; }
+.page-hero-text .eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 12px; line-height: 1.4; font-weight: 700;
+  letter-spacing: .20em; text-transform: uppercase; color: var(--slate-600);
+  background: none; border: 0; border-radius: 0; padding: 0; margin-bottom: 0;
+}
+.page-hero-text .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--green-500); flex: none; border-radius: 0; box-shadow: none; }
+.page-hero-text h1 {
+  font-size: clamp(38px, 4.8vw, 62px); line-height: 1.10;
+  font-weight: 800; letter-spacing: -.045em; color: var(--ink); margin: 24px 0 0;
+}
+.page-hero-text > .wrap > p { font-size: 18px; line-height: 1.70; color: var(--muted); max-width: 640px; margin: 24px 0 0; }
+.page-hero-text > .wrap > p.cn { font-size: 14px; line-height: 1.60; color: var(--slate-600); margin-top: 12px; }
+.page-hero-text :focus-visible { outline: 2px solid var(--navy-950); outline-offset: 3px; }
+
+/* ---------- 响应式：900 平板 ---------- */
+@media (max-width: 959px) {
+  .hero-band { height: 288px; }
+  .hero-band img { object-position: 50% 60%; }
+  .hero-text { padding: 56px 0 64px; }
+  .hero-text .wrap { padding: 0 32px; }
+  .hero-h1 { font-size: 48px; line-height: 1.10; }
+  .hero-text .rule-green { width: 56px; }
+  .hero-text .lead { font-size: 17px; }
+  .data-band { grid-template-columns: repeat(2, 1fr); }
+  .data-cell { min-height: 104px; }
+  .data-value { font-size: 36px; }
+  .data-label { font-size: 11px; }
+  .statement-band { height: 240px; }
+  .statement-text { padding: 64px 0 72px; }
+  .statement-text .wrap { padding: 0 32px; }
+  .statement-h2 { font-size: 40px; }
+  .page-hero-band { height: 240px; }
+  .page-hero-text { padding: 48px 0 56px; }
+  .page-hero-text .wrap { padding: 0 32px; }
+  .page-hero-text h1 { font-size: 50px; }
+}
+
+/* ---------- 响应式：390 移动 ---------- */
+@media (max-width: 639px) {
+  .hero-band { height: 216px; }
+  .hero-band img { object-position: 50% 62%; }
+  .hero-text { padding: 48px 0 56px; }
+  .hero-text .wrap { padding: 0 20px; }
+  .hero-text .eyebrow { font-size: 11px; letter-spacing: .12em; line-height: 1.50; }
+  .hero-h1 { font-size: 36px; line-height: 1.16; }
+  .hero-text .rule-green { width: 48px; }
+  .hero-text .lead { font-size: 16px; }
+  .hero-text .cn { font-size: 13px; }
+  .hero-text .cta-row { flex-direction: column; gap: 12px; margin-top: 32px; }
+  .hero-text .btn { width: 100%; height: 52px; }
+  .data-band { grid-template-columns: repeat(2, 1fr); }
+  .data-cell { min-height: 96px; padding: 18px 12px; }
+  .data-cell + .data-cell::before { display: none; }
+  .data-cell:nth-child(n+3) { border-top: 1px solid rgba(234, 240, 244, .16); }
+  .data-value { font-size: 30px; }
+  .data-label { font-size: 11px; }
+  .statement-band { height: 192px; }
+  .statement-band img { object-position: 50% 50%; }
+  .statement-text { padding: 56px 0 64px; }
+  .statement-text .wrap { padding: 0 20px; }
+  .statement-h2 { font-size: 30px; line-height: 1.24; }
+  .statement-text .cn { font-size: 15px; }
+  .statement-body { font-size: 16px; line-height: 1.75; }
+  .page-hero-band { height: 180px; }
+  .page-hero-text { padding: 40px 0 48px; }
+  .page-hero-text .wrap { padding: 0 20px; }
+  .page-hero-text h1 { font-size: 42px; line-height: 1.14; }
+  .page-hero-text > .wrap > p { font-size: 16px; }
+  .page-hero-text > .wrap > p.cn { font-size: 13px; }
+}
+
+/* ---------- 减弱动效：横幅静态单张 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .photo-band img { transition: none !important; animation: none !important; }
 }
