@@ -81,6 +81,21 @@ export default function GroupPage() {
             ))}
           </div>
           <p className="planned-note">Two entities, one brand, one point of contact.</p>
+
+          <figure className="group-structure">
+            <div className="gs-scroll">
+              <img
+                src="/images/chanfer-group-structure.svg"
+                alt="CHANFER group structure: Dongguan parent company, Guangzhou subsidiary, and the specialist manufacturing network behind them"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span className="gs-num">02</span>
+              <span>One group, two entities, one manufacturing network.</span>
+              <em>双实体 · 制造协作网络</em>
+            </figcaption>
+          </figure>
         </div>
       </section>
 

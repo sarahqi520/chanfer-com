@@ -61,6 +61,7 @@ jobs:
           test -f out/robots.txt
           test -f out/about/index.html
           test -f out/capabilities/index.html
+          test -f out/credentials/index.html
           test -f out/group/index.html
           test -f out/contact/index.html
 

@@ -1149,3 +1149,14 @@ section:has(+ .cta-band) {
 @media (prefers-reduced-motion: reduce) {
   .photo-band img { transition: none !important; animation: none !important; }
 }
+
+/* --- Group structure diagram (public, v2 2026-12-15) --- */
+.group-structure { margin: var(--s10) 0 var(--s8); background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--sh-sm); overflow: hidden; }
+.gs-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.group-structure img { display: block; width: 100%; min-width: 1000px; height: auto; }
+.group-structure figcaption { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding: 14px var(--s6); border-top: 1px solid var(--line); color: var(--ink); font-size: var(--fs-md); font-weight: 600; }
+.group-structure .gs-num { font-size: 1.5rem; font-weight: 800; color: #059669; letter-spacing: -0.04em; line-height: 1; }
+.group-structure figcaption em { font-style: normal; color: var(--muted); font-size: var(--fs-xs); margin-left: auto; }
+@media (max-width: 640px) {
+  .group-structure figcaption em { display: none; }
+}
