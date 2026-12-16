@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
-import "./globals.css";
+import "@/app/globals.css";
 import TopBar from "@/components/TopBar";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { GROUP, entities } from "@/lib/data";
+import { getDictionary } from "@/lib/i18n";
 
 // Self-hosted at build time: removes the render-blocking Google Fonts @import.
 const inter = Inter({
@@ -53,7 +54,14 @@ export const metadata: Metadata = {
     description: GROUP.claim,
     images: ["/images/og-share.webp"],
   },
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    languages: {
+      en: "https://chanfer.com/",
+      zh: "https://chanfer.com/zh/",
+      "x-default": "https://chanfer.com/",
+    },
+  },
 };
 
 // Group-level Organization deliberately has NO foundingDate.
@@ -103,10 +111,11 @@ const organizationSchema = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const gaId = process.env.NEXT_PUBLIC_GA4_ID;
+  const t = getDictionary("en");
   return (
     <html lang="en" className={inter.variable}>
       <body>
-        <a className="skip-link" href="#main">Skip to content</a>
+        <a className="skip-link" href="#main">{t.ui.skipLink}</a>
         <script
           id="org-schema"
           type="application/ld+json"
@@ -120,10 +129,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </Script>
           </>
         )}
-        <TopBar />
-        <Header />
+        <TopBar locale="en" ui={t.ui} />
+        <Header locale="en" ui={t.ui} />
         <main id="main">{children}</main>
-        <Footer />
+        <Footer locale="en" ui={t.ui} />
       </body>
     </html>
   );

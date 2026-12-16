@@ -1160,3 +1160,29 @@ section:has(+ .cta-band) {
 @media (max-width: 640px) {
   .group-structure figcaption em { display: none; }
 }
+
+/* ==========================================================================
+   i18n — /zh/ locale (i18n-spec.md §1.3 / §3.1 / §6.5)
+   Only a font-family override and the language switcher are added here.
+   All existing design tokens, scrims and v2 DOM rules stay untouched.
+   ========================================================================== */
+[lang="zh-CN"],
+[lang="zh-CN"] body {
+  font-family: var(--font-inter), "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; }
+.lang-opt {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; padding: 0 10px;
+  border-radius: var(--r-sm); font-size: 13px; font-weight: 700;
+  color: var(--on-dark); white-space: nowrap; transition: var(--t-fast);
+}
+.nav .lang-opt { padding: 0 10px; }
+.nav .lang-opt::after { content: none; }
+.nav .lang-opt:hover { color: var(--green-400); }
+.lang-opt.is-current { color: var(--green-400); cursor: default; }
+.site-footer .lang-switch { margin-top: var(--s4); }
+.site-footer .lang-opt { color: var(--on-dark-meta); border: 1px solid rgba(255, 255, 255, .14); }
+.site-footer .lang-opt:hover { color: var(--green-400); border-color: rgba(30, 214, 160, .4); }
+.site-footer .lang-opt.is-current { color: var(--green-300); border-color: rgba(30, 214, 160, .4); }

@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { GROUP } from "@/lib/data";
+import { fill, withoutArrow, type Dictionary, type Locale } from "@/lib/i18n";
 
 type Scope = "" | "single-machine" | "full-line";
 type Fields = {
@@ -14,6 +15,8 @@ type Fields = {
 type Status = "idle" | "sending" | "sent" | "fallback";
 type FieldErrors = { product?: string; targetOutput?: string };
 
+type Props = { locale: Locale; ui: Dictionary["ui"]["enquiry"] };
+
 const initialFields: Fields = { product: "", targetOutput: "", market: "", scope: "", note: "" };
 
 // Contract codes from site-spec.md §5. They stay in data attributes / messages,
@@ -21,7 +24,8 @@ const initialFields: Fields = { product: "", targetOutput: "", market: "", scope
 const E_REQUIRED_EMPTY = "E-REQUIRED-EMPTY";
 const E_MAILTO_NOHANDLER = "E-MAILTO-NOHANDLER";
 
-export default function EnquiryMailto() {
+export default function EnquiryMailto({ locale, ui }: Props) {
+  void locale; // locale is part of the component contract; all visible copy comes from ui.
   const [fields, setFields] = useState<Fields>(initialFields);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -42,6 +46,7 @@ export default function EnquiryMailto() {
     const product = fields.product.trim();
     const targetOutput = fields.targetOutput.trim();
     const market = fields.market.trim();
+    // Subject and body keys stay in English so the receiving team can parse them.
     const scopeLabel =
       fields.scope === "single-machine"
         ? "Single machine"
@@ -64,8 +69,8 @@ export default function EnquiryMailto() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors: FieldErrors = {};
-    if (!fields.product.trim()) nextErrors.product = "Please tell us your product or packaging format.";
-    if (!fields.targetOutput.trim()) nextErrors.targetOutput = "Please tell us your target output, for example bottles per hour.";
+    if (!fields.product.trim()) nextErrors.product = ui.errors.product;
+    if (!fields.targetOutput.trim()) nextErrors.targetOutput = ui.errors.output;
     setErrors(nextErrors);
     if (nextErrors.product || nextErrors.targetOutput) {
       setStatus("idle");
@@ -108,15 +113,15 @@ export default function EnquiryMailto() {
   return (
     <div className="enquiry-card">
       <div className="enquiry-card__head">
-        <span className="kicker">Send Your Enquiry</span>
-        <h2>Help us understand your project</h2>
-        <p className="cn">告诉我们这些信息，回复更快</p>
+        <span className="kicker">{ui.kicker}</span>
+        <h2>{ui.h2}</h2>
+        <p className="cn">{ui.cn}</p>
       </div>
 
       <form className="enquiry-form" onSubmit={handleSubmit} noValidate>
         <div className="enquiry-field">
           <label htmlFor="enq-product">
-            Product <span className="req" aria-hidden="true">*</span>
+            {ui.labels.product} <span className="req" aria-hidden="true">{ui.required}</span>
           </label>
           <input
             id="enq-product"
@@ -127,7 +132,7 @@ export default function EnquiryMailto() {
             aria-required="true"
             aria-invalid={Boolean(errors.product)}
             aria-describedby={errors.product ? "enq-product-error" : undefined}
-            placeholder="e.g. shampoo bottles, 500 ml PET"
+            placeholder={ui.placeholders.product}
             value={fields.product}
             onChange={(e) => set("product", e.target.value)}
             className={errors.product ? "has-error" : ""}
@@ -141,7 +146,7 @@ export default function EnquiryMailto() {
 
         <div className="enquiry-field">
           <label htmlFor="enq-output">
-            Target output <span className="req" aria-hidden="true">*</span>
+            {ui.labels.output} <span className="req" aria-hidden="true">{ui.required}</span>
           </label>
           <input
             id="enq-output"
@@ -152,7 +157,7 @@ export default function EnquiryMailto() {
             aria-required="true"
             aria-invalid={Boolean(errors.targetOutput)}
             aria-describedby={errors.targetOutput ? "enq-output-error" : undefined}
-            placeholder="e.g. 6,000 bottles/hour"
+            placeholder={ui.placeholders.output}
             value={fields.targetOutput}
             onChange={(e) => set("targetOutput", e.target.value)}
             className={errors.targetOutput ? "has-error" : ""}
@@ -165,37 +170,43 @@ export default function EnquiryMailto() {
         </div>
 
         <div className="enquiry-field">
-          <label htmlFor="enq-market">Market <span className="optional">optional</span></label>
+          <label htmlFor="enq-market">
+            {ui.labels.market} <span className="optional">{ui.optional}</span>
+          </label>
           <input
             id="enq-market"
             name="market"
             type="text"
-            placeholder="e.g. Germany — CE compliance required"
+            placeholder={ui.placeholders.market}
             value={fields.market}
             onChange={(e) => set("market", e.target.value)}
           />
         </div>
 
         <div className="enquiry-field">
-          <label htmlFor="enq-scope">Scope <span className="optional">optional</span></label>
+          <label htmlFor="enq-scope">
+            {ui.labels.scope} <span className="optional">{ui.optional}</span>
+          </label>
           <select
             id="enq-scope"
             name="scope"
             value={fields.scope}
             onChange={(e) => set("scope", e.target.value as Scope)}
           >
-            <option value="">Please select</option>
-            <option value="single-machine">Single machine</option>
-            <option value="full-line">Full line</option>
+            <option value="">{ui.placeholders.scope}</option>
+            <option value="single-machine">{ui.options.singleMachine}</option>
+            <option value="full-line">{ui.options.fullLine}</option>
           </select>
         </div>
 
         <div className="enquiry-field enquiry-field--full">
-          <label htmlFor="enq-note">Note <span className="optional">optional</span></label>
+          <label htmlFor="enq-note">
+            {ui.labels.note} <span className="optional">{ui.optional}</span>
+          </label>
           <textarea
             id="enq-note"
             name="note"
-            placeholder="Anything else we should know about your product or line?"
+            placeholder={ui.placeholders.note}
             value={fields.note}
             onChange={(e) => set("note", e.target.value)}
           />
@@ -203,7 +214,7 @@ export default function EnquiryMailto() {
 
         <div className="enquiry-submit">
           <button type="submit" className="btn btn-primary" disabled={status === "sending"}>
-            {status === "sending" ? "Opening your email app…" : "Send Your Enquiry"}
+            {status === "sending" ? ui.sending : withoutArrow(ui.submit)}
             <span className="arrow" aria-hidden="true">→</span>
           </button>
         </div>
@@ -211,17 +222,17 @@ export default function EnquiryMailto() {
 
       {status === "sent" && (
         <p className="form-alert form-alert--success" role="status">
-          <span aria-hidden="true">✓</span> Your email app should open with the enquiry pre-filled. Send it to reach our engineer.
+          <span aria-hidden="true">✓</span> {ui.status.sent}
         </p>
       )}
       {status === "fallback" && (
         <div className="form-alert form-alert--warning" role="status" data-error-code={E_MAILTO_NOHANDLER}>
           <span aria-hidden="true">⚠</span>
           <div>
-            <p>No email app opened. Copy our address, or call / message us directly.</p>
+            <p>{ui.status.fallback}</p>
             <div className="fallback-actions">
               <button type="button" className="btn btn-ghost" onClick={copyEmail}>
-                {copied ? "Copied ✓" : `Copy ${GROUP.email}`}
+                {copied ? ui.fallback.copied : fill(ui.fallback.copyEmail, { email: GROUP.email })}
               </button>
               <a className="btn btn-ghost" href={`tel:${GROUP.telHref}`}>{GROUP.tel}</a>
               <a
@@ -229,7 +240,7 @@ export default function EnquiryMailto() {
                 href="https://wa.me/8618718916678"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`WhatsApp ${GROUP.whatsapp}, opens in a new tab`}
+                aria-label={fill(ui.aria.whatsapp, { whatsapp: GROUP.whatsapp })}
               >
                 WhatsApp {GROUP.whatsapp}
               </a>

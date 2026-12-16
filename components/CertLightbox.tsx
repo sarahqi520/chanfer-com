@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { Dictionary, Locale } from "@/lib/i18n";
 
 type Props = {
   src: string;
@@ -9,10 +10,12 @@ type Props = {
   caption: string;
 };
 
+type ComponentProps = { locale: Locale; ui: Dictionary["ui"]["lightbox"] };
+
 // Native <dialog> lightbox. One instance per page; the trigger button carries
 // data-cert-lightbox and is referenced via the shared module-level opener so any
 // certificate card can open the single dialog instance.
-export default function CertLightbox() {
+export default function CertLightbox({ locale, ui }: ComponentProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const titleRef = useRef<HTMLElement>(null);
@@ -33,11 +36,11 @@ export default function CertLightbox() {
       }
       if (titleRef.current) titleRef.current.textContent = detail.title;
       if (capRef.current) {
-        // caption 形如 "High-Tech Enterprise · 高新技术企业"，已含英文 title。
-        // 剥离重复前缀，只留中文副标题（design §4.5：16px 英文 + 13px 中文）。
+        // English captions are "English title · 中文副标题": strip the repeated
+        // English prefix. Chinese captions are already pure Chinese — keep them.
         const prefix = detail.title + " · ";
         capRef.current.textContent =
-          detail.caption.startsWith(prefix)
+          locale === "en" && detail.caption.startsWith(prefix)
             ? detail.caption.slice(prefix.length)
             : detail.caption;
       }
@@ -92,10 +95,10 @@ export default function CertLightbox() {
       document.body.style.overflow = "";
       document.documentElement.style.overflow = "";
     };
-  }, []);
+  }, [locale]);
 
   return (
-    <dialog ref={dialogRef} className="cert-lightbox" aria-label="Certificate viewer">
+    <dialog ref={dialogRef} className="cert-lightbox" aria-label={ui.dialogLabel}>
       <div className="cert-lightbox__inner">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img ref={imgRef} src="" alt="" />
@@ -108,7 +111,7 @@ export default function CertLightbox() {
         <button
           type="button"
           className="cert-lightbox__close"
-          aria-label="Close certificate view"
+          aria-label={ui.close}
           onClick={() => dialogRef.current?.close()}
         >
           ×
